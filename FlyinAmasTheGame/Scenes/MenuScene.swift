@@ -2,8 +2,13 @@ import SpriteKit
 
 final class MenuScene: SKScene {
     override func didMove(to view: SKView) {
-        backgroundColor = GamePalette.deepOcean
+        backgroundColor = GamePalette.oceanA
         removeAllChildren()
+
+        let sun = SKSpriteNode(texture: PixelArtGenerator.filledTexture(size: CGSize(width: 56, height: 56), color: GamePalette.sunOrange))
+        sun.position = CGPoint(x: size.width * 0.5, y: size.height * 0.78)
+        sun.alpha = 0.95
+        addChild(sun)
 
         let title = SKLabelNode(fontNamed: "Menlo-Bold")
         title.text = "OC6 OUTRIGGER"
@@ -15,14 +20,14 @@ final class MenuScene: SKScene {
         let subtitle = SKLabelNode(fontNamed: "Menlo")
         subtitle.text = "THE BUOY TURN"
         subtitle.fontSize = 20
-        subtitle.fontColor = GamePalette.uiLight
+        subtitle.fontColor = GamePalette.uiDark
         subtitle.position = CGPoint(x: size.width * 0.5, y: size.height * 0.58)
         addChild(subtitle)
 
         let hint = SKLabelNode(fontNamed: "Menlo")
         hint.text = "Tap to Race"
         hint.fontSize = 18
-        hint.fontColor = GamePalette.warning
+        hint.fontColor = GamePalette.surfPink
         hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.36)
         addChild(hint)
     }

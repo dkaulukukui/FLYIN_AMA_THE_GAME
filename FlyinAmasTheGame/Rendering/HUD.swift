@@ -2,7 +2,8 @@ import SpriteKit
 
 final class HUD: SKNode {
     private let speedBar = SKSpriteNode(color: GamePalette.success, size: CGSize(width: 4, height: 14))
-    private let speedFrame = SKShapeNode(rectOf: CGSize(width: 124, height: 18), cornerRadius: 2)
+    private let speedFrame = SKShapeNode(rectOf: CGSize(width: 132, height: 24), cornerRadius: 4)
+    private let strokePanel = SKShapeNode(rectOf: CGSize(width: 180, height: 26), cornerRadius: 4)
     private let headingLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let timerLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let strokeLabel = SKLabelNode(fontNamed: "Menlo-Bold")
@@ -20,16 +21,23 @@ final class HUD: SKNode {
 
     private func setup() {
         speedFrame.strokeColor = GamePalette.uiLight
-        speedFrame.fillColor = GamePalette.uiDark
-        speedFrame.position = CGPoint(x: -120, y: 0)
+        speedFrame.fillColor = GamePalette.uiDark.withAlphaComponent(0.82)
+        speedFrame.lineWidth = 3
+        speedFrame.position = CGPoint(x: -116, y: 0)
         addChild(speedFrame)
 
         speedBar.anchorPoint = CGPoint(x: 0, y: 0.5)
-        speedBar.position = CGPoint(x: -180, y: 0)
+        speedBar.position = CGPoint(x: -178, y: 0)
         addChild(speedBar)
 
+        strokePanel.strokeColor = GamePalette.uiLight
+        strokePanel.fillColor = GamePalette.uiDark.withAlphaComponent(0.82)
+        strokePanel.lineWidth = 3
+        strokePanel.position = CGPoint(x: 142, y: -4)
+        addChild(strokePanel)
+
         headingLabel.fontSize = 14
-        headingLabel.fontColor = GamePalette.uiLight
+        headingLabel.fontColor = GamePalette.warning
         headingLabel.position = CGPoint(x: 0, y: 8)
         addChild(headingLabel)
 
@@ -40,12 +48,12 @@ final class HUD: SKNode {
 
         strokeLabel.fontSize = 14
         strokeLabel.fontColor = GamePalette.uiLight
-        strokeLabel.horizontalAlignmentMode = .right
-        strokeLabel.position = CGPoint(x: 180, y: -4)
+        strokeLabel.horizontalAlignmentMode = .center
+        strokeLabel.position = CGPoint(x: 142, y: -9)
         addChild(strokeLabel)
 
         statusLabel.fontSize = 16
-        statusLabel.fontColor = GamePalette.warning
+        statusLabel.fontColor = GamePalette.surfPink
         statusLabel.position = CGPoint(x: 0, y: -240)
         addChild(statusLabel)
     }

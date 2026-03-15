@@ -11,7 +11,7 @@ final class ResultsScene: SKScene {
     required init?(coder aDecoder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     override func didMove(to view: SKView) {
-        backgroundColor = GamePalette.deepOcean
+        backgroundColor = GamePalette.oceanA
 
         let title = SKLabelNode(fontNamed: "Menlo-Bold")
         title.text = "RACE COMPLETE"
@@ -23,7 +23,7 @@ final class ResultsScene: SKScene {
         let timeLabel = SKLabelNode(fontNamed: "Menlo-Bold")
         timeLabel.text = formattedTime(finishTime)
         timeLabel.fontSize = 24
-        timeLabel.fontColor = GamePalette.warning
+        timeLabel.fontColor = GamePalette.sunOrange
         timeLabel.position = CGPoint(x: size.width * 0.5, y: size.height * 0.58)
         addChild(timeLabel)
 
@@ -37,7 +37,7 @@ final class ResultsScene: SKScene {
         let hint = SKLabelNode(fontNamed: "Menlo")
         hint.text = "Tap to Retry"
         hint.fontSize = 18
-        hint.fontColor = GamePalette.uiLight
+        hint.fontColor = GamePalette.surfPink
         hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.30)
         addChild(hint)
     }

@@ -25,7 +25,7 @@ final class CanoePhysics {
     }
 
     func reset(position: CGPoint, heading: CGFloat) {
-        state = State(position: position, heading: heading, angularVelocity: 0, speed: 0, lateralDrift: 0, velocityDirection: heading, lastStroke: nil, instability: 0)
+        state = State(position: position, heading: heading, angularVelocity: 0, speed: GameConstants.comfortableCruiseSpeed, lateralDrift: 0, velocityDirection: heading, lastStroke: nil, instability: 0)
         torqueQueue.removeAll()
     }
 
@@ -35,7 +35,10 @@ final class CanoePhysics {
         state.speed *= input.type.speedMultiplierOnActivation
 
         let torque = adjustedTorque(for: input)
-        torqueQueue.append(PendingTorque(torque: torque, delayRemaining: CGFloat.random(in: 0.30...0.55)))
+        torqueQueue.append(PendingTorque(
+            torque: torque,
+            delayRemaining: CGFloat.random(in: input.type.steeringDelayRange)
+        ))
 
         state.lastStroke = input
     }
@@ -46,7 +49,7 @@ final class CanoePhysics {
         for i in torqueQueue.indices.reversed() {
             torqueQueue[i].delayRemaining -= dt
             if torqueQueue[i].delayRemaining <= 0 {
-                appliedTorque += torqueQueue[i].torque
+                state.angularVelocity += torqueQueue[i].torque
                 torqueQueue.remove(at: i)
             }
         }
@@ -55,9 +58,10 @@ final class CanoePhysics {
             appliedTorque -= GameConstants.amaPassiveRightTorque
         }
 
+        let baselineAcceleration = GameConstants.passiveForwardAcceleration * (GameConstants.comfortableCruiseSpeed - state.speed)
         let dragForce = -GameConstants.waterDragCoefficient * state.speed * abs(state.speed)
-        let acceleration = dragForce / GameConstants.canoeMass
-        state.speed = max(0, state.speed + acceleration * dt)
+        let acceleration = baselineAcceleration + dragForce / GameConstants.canoeMass
+        state.speed = max(0, min(GameConstants.maximumSpeed, state.speed + acceleration * dt))
 
         let rotationalDrag = -GameConstants.rotationalDragCoefficient * state.angularVelocity * abs(state.angularVelocity)
         let angularAcceleration = (appliedTorque + rotationalDrag) / GameConstants.canoeRotationalInertia
@@ -66,7 +70,7 @@ final class CanoePhysics {
 
         let headingDelta = shortestAngle(from: state.velocityDirection, to: state.heading)
         state.velocityDirection += headingDelta * min(1, GameConstants.crabCorrectionRate * dt)
-        state.lateralDrift = headingDelta * state.speed * 0.35
+        state.lateralDrift = headingDelta * state.speed * GameConstants.lateralSlipFactor
 
         let forward = CGPoint(x: sin(state.velocityDirection), y: cos(state.velocityDirection))
         let lateral = CGPoint(x: cos(state.velocityDirection), y: -sin(state.velocityDirection))
@@ -79,7 +83,7 @@ final class CanoePhysics {
 
     private func adjustedTorque(for input: StrokeInput) -> CGFloat {
         var torque = input.type.signedTorque(for: input.side)
-        let turningRight = torque < 0
+        let turningRight = torque > 0
 
         if turningRight {
             torque *= GameConstants.rightTurnResponsivenessMultiplier
@@ -92,7 +96,7 @@ final class CanoePhysics {
     }
 
     private func updateInstability(dt: CGFloat) {
-        let riskyRightTurn = max(0, -state.angularVelocity) * max(0, state.speed - GameConstants.instabilityThreshold)
+        let riskyRightTurn = max(0, state.angularVelocity) * max(0, state.speed - GameConstants.instabilityThreshold)
         let target = min(1, riskyRightTurn * 0.4)
         state.instability += (target - state.instability) * min(1, dt * 8)
     }

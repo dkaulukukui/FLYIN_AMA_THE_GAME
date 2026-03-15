@@ -32,7 +32,7 @@ final class GameScene: SKScene {
     }
 
     override func didMove(to view: SKView) {
-        backgroundColor = .black
+        backgroundColor = GamePalette.deepOcean
         removeAllChildren()
 
         addChild(world)
@@ -143,7 +143,7 @@ final class GameScene: SKScene {
     private func syncScene(currentTime: TimeInterval) {
         let state = physicsModel.state
         canoe.sync(with: state)
-        cameraNode.position = CGPoint(x: 0, y: state.position.y - size.height * 0.16)
+        cameraNode.position = CGPoint(x: 0, y: state.position.y + size.height / 6.0)
         ocean.update(cameraPosition: cameraNode.position, dt: GameConstants.fixedDeltaTime)
         course.update(cameraPosition: cameraNode.position, time: currentTime)
         updateHUD()

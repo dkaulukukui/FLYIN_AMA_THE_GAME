@@ -1,3 +1,4 @@
+import Foundation
 import CoreGraphics
 
 enum CanoeSide: String {
@@ -12,45 +13,49 @@ enum StrokeType: String, CaseIterable {
 
     var forwardThrust: CGFloat {
         switch self {
-        case .regular: return 1.0
-        case .poke: return 0.0
-        case .jStroke: return 0.4
+        case .regular: return 0.05
+        case .poke: return 0.02
+        case .jStroke: return 0.03
         }
     }
 
     var baseTorque: CGFloat {
         switch self {
-        case .regular: return 0.15
-        case .poke: return 0.6
-        case .jStroke: return 0.3
+        case .regular: return 0.06
+        case .poke: return 0.42
+        case .jStroke: return 0.10
         }
     }
 
     var cooldown: TimeInterval {
         switch self {
-        case .regular: return 0.6
-        case .poke: return 1.0
-        case .jStroke: return 0.8
+        case .regular: return 0.30
+        case .poke: return 0.16
+        case .jStroke: return 0.40
         }
     }
 
     var speedMultiplierOnActivation: CGFloat {
         switch self {
         case .regular: return 1.0
-        case .poke: return 0.85
-        case .jStroke: return 0.93
+        case .poke: return 0.90
+        case .jStroke: return 0.95
+        }
+    }
+
+    var steeringDelayRange: ClosedRange<CGFloat> {
+        switch self {
+        case .regular:
+            return GameConstants.steeringResponseDelayMin...GameConstants.steeringResponseDelayMax
+        case .poke:
+            return 0.01...0.04
+        case .jStroke:
+            return 0.04...0.08
         }
     }
 
     func signedTorque(for side: CanoeSide) -> CGFloat {
-        switch (self, side) {
-        case (.regular, .left): return -baseTorque
-        case (.regular, .right): return baseTorque
-        case (.poke, .left): return baseTorque
-        case (.poke, .right): return -baseTorque
-        case (.jStroke, .left): return -baseTorque
-        case (.jStroke, .right): return baseTorque
-        }
+        side == .left ? -baseTorque : baseTorque
     }
 }
 
