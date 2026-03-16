@@ -1,0 +1,18 @@
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Utils/Constants.swift":
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.swiftconstvalues"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.o"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.swiftdeps"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.d"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.dia"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Input/InputProvider.swift":
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.swiftdeps"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.o"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.swiftconstvalues"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.d"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.dia"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Physics/StrokeType.swift":
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.swiftconstvalues"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.swiftdeps"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.o"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.dia"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.d"

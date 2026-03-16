@@ -43,6 +43,26 @@ final class CanoePhysics {
         state.lastStroke = input
     }
 
+    func applyEnvironmentalPush(_ push: CGVector, speedMultiplier: CGFloat, angularImpulse: CGFloat) {
+        state.position.x += push.dx
+        state.position.y += push.dy
+
+        let lateral = CGPoint(x: cos(state.velocityDirection), y: -sin(state.velocityDirection))
+        let lateralComponent = lateral.x * push.dx + lateral.y * push.dy
+        state.lateralDrift += lateralComponent * 0.045
+        state.angularVelocity += angularImpulse
+        state.speed = max(0, min(GameConstants.maximumSpeed, state.speed * speedMultiplier))
+    }
+
+    func constrainHorizontalPosition(to limit: CGFloat) {
+        let clampedX = min(max(state.position.x, -limit), limit)
+        guard clampedX != state.position.x else { return }
+
+        state.position.x = clampedX
+        state.lateralDrift *= 0.25
+        state.angularVelocity *= 0.85
+    }
+
     func update(dt: CGFloat) {
         var appliedTorque: CGFloat = 0
 
@@ -82,7 +102,7 @@ final class CanoePhysics {
     }
 
     private func adjustedTorque(for input: StrokeInput) -> CGFloat {
-        var torque = input.type.signedTorque(for: input.side)
+        var torque = input.type.signedTorque(for: input.side) * GameConstants.strokeTorqueScale
         let turningRight = torque > 0
 
         if turningRight {

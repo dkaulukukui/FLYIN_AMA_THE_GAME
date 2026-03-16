@@ -1,0 +1,198 @@
+{
+  "" : {
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGame-master.dia",
+    "emit-module-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGame-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGame-master-emit-module.dia",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGame-master.swiftdeps"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Audio/AudioManager.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/AudioManager~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/FlyinAmasTheGameApp.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/FlyinAmasTheGameApp~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/GameViewController.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameViewController~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Input/ButtonInputProvider.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ButtonInputProvider~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Input/InputProvider.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/InputProvider~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Levels/Level1.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Levels/LevelData.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/LevelData~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Physics/CanoePhysics.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoePhysics~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Physics/StrokeType.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/StrokeType~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/CanoeSprite.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CanoeSprite~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/CourseMarkers.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/HUD.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/OceanBackground.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/OceanBackground~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/PixelArtGenerator.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Scenes/GameScene.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Scenes/MenuScene.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/MenuScene~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Scenes/ResultsScene.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene~partial.swiftmodule"
+  },
+  "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Utils/Constants.swift" : {
+    "const-values" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.swiftconstvalues",
+    "dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.d",
+    "diagnostics" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.dia",
+    "index-unit-output-path" : "/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.o",
+    "llvm-bc" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.bc",
+    "object" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.o",
+    "swift-dependencies" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants.swiftdeps",
+    "swiftmodule" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Constants~partial.swiftmodule"
+  }
+}

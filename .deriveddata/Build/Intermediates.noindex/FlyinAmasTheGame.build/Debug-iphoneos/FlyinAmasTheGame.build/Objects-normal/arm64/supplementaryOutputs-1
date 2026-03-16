@@ -1,0 +1,18 @@
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/HUD.swift":
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.dia"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.d"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.swiftconstvalues"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.o"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/HUD.swiftdeps"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Levels/Level1.swift":
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.d"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.swiftdeps"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.o"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.swiftconstvalues"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/Level1.dia"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/PixelArtGenerator.swift":
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.swiftconstvalues"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.dia"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.o"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.swiftdeps"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/PixelArtGenerator.d"

@@ -55,7 +55,14 @@ enum StrokeType: String, CaseIterable {
     }
 
     func signedTorque(for side: CanoeSide) -> CGFloat {
-        side == .left ? -baseTorque : baseTorque
+        switch self {
+        case .regular:
+            return side == .left ? baseTorque : -baseTorque
+        case .jStroke:
+            return side == .left ? baseTorque : -baseTorque
+        case .poke:
+            return side == .left ? -baseTorque : baseTorque
+        }
     }
 }
 

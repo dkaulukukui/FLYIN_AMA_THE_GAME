@@ -48,7 +48,7 @@ final class ButtonInputProvider: SKNode, InputProvider {
     private final class SidePanel: SKNode {
         let side: CanoeSide
         let title = SKLabelNode(fontNamed: "Menlo-Bold")
-        let background = SKShapeNode(rectOf: CGSize(width: 132, height: 158), cornerRadius: 10)
+        let background = SKShapeNode(rectOf: CGSize(width: 132, height: 188), cornerRadius: 10)
         var buttons: [StrokeButton] = []
 
         init(side: CanoeSide) {
@@ -99,7 +99,7 @@ final class ButtonInputProvider: SKNode, InputProvider {
         for panel in panels {
             for (index, type) in types.enumerated() {
                 let button = StrokeButton(strokeType: type, side: panel.side, size: CGSize(width: 112, height: 36))
-                button.position = CGPoint(x: 0, y: CGFloat(-index * 48))
+                button.position = CGPoint(x: 0, y: 28 - CGFloat(index * 48))
                 panel.addChild(button)
                 panel.buttons.append(button)
                 buttons.append(button)
@@ -108,14 +108,14 @@ final class ButtonInputProvider: SKNode, InputProvider {
     }
 
     func layout(in size: CGSize) {
-        // Camera children are positioned around the viewport center, so x = 0
-        // keeps the controls centered on the canoe's screen position.
-        position = CGPoint(x: 0, y: -size.height / 6.0)
-        let sideOffset = min(size.width * 0.29, size.width * 0.5 - 84)
+        // Camera children are positioned around the viewport center, so a large
+        // negative y offset moves the panels toward the bottom edge of the screen.
+        position = CGPoint(x: 0, y: -size.height * 0.5 + 126)
+        let sideOffset = min(size.width * 0.32, size.width * 0.5 - 84)
         leftPanel.position = CGPoint(x: -sideOffset, y: 0)
         rightPanel.position = CGPoint(x: sideOffset, y: 0)
-        leftPanel.title.position = CGPoint(x: 0, y: 34)
-        rightPanel.title.position = CGPoint(x: 0, y: 34)
+        leftPanel.title.position = CGPoint(x: 0, y: 76)
+        rightPanel.title.position = CGPoint(x: 0, y: 76)
     }
 
     func setEnabled(_ enabled: Bool) {

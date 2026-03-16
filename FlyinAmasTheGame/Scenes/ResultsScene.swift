@@ -1,10 +1,13 @@
 import SpriteKit
 
 final class ResultsScene: SKScene {
-    private let finishTime: TimeInterval
+    private let rawTime: TimeInterval
+    private let penaltyTime: TimeInterval
+    private var finishTime: TimeInterval { rawTime + penaltyTime }
 
-    init(size: CGSize, finishTime: TimeInterval) {
-        self.finishTime = finishTime
+    init(size: CGSize, rawTime: TimeInterval, penaltyTime: TimeInterval) {
+        self.rawTime = rawTime
+        self.penaltyTime = penaltyTime
         super.init(size: size)
     }
 
@@ -27,18 +30,25 @@ final class ResultsScene: SKScene {
         timeLabel.position = CGPoint(x: size.width * 0.5, y: size.height * 0.58)
         addChild(timeLabel)
 
+        let splitLabel = SKLabelNode(fontNamed: "Menlo")
+        splitLabel.text = "Base \(formattedTime(rawTime))   Pen +\(String(format: "%.1f", penaltyTime))s"
+        splitLabel.fontSize = 15
+        splitLabel.fontColor = GamePalette.uiLight
+        splitLabel.position = CGPoint(x: size.width * 0.5, y: size.height * 0.52)
+        addChild(splitLabel)
+
         let stars = SKLabelNode(fontNamed: "Menlo-Bold")
         stars.text = String(repeating: "★", count: starCount(for: finishTime))
         stars.fontSize = 32
         stars.fontColor = GamePalette.success
-        stars.position = CGPoint(x: size.width * 0.5, y: size.height * 0.48)
+        stars.position = CGPoint(x: size.width * 0.5, y: size.height * 0.44)
         addChild(stars)
 
         let hint = SKLabelNode(fontNamed: "Menlo")
         hint.text = "Tap to Retry"
         hint.fontSize = 18
         hint.fontColor = GamePalette.surfPink
-        hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.30)
+        hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.28)
         addChild(hint)
     }
 

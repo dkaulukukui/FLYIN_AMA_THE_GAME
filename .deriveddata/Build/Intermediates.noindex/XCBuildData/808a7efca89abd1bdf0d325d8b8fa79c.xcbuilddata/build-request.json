@@ -1,0 +1,72 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildOnly"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "24a57d2ac06f7acdee97cd7bee33695feb41d866bc04b5eecdb3bacbcfa7e92e"
+    }
+  ],
+  "containerPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "undefined_arch",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : true,
+      "platform" : "iphoneos",
+      "sdk" : "iphoneos18.5",
+      "sdkVariant" : "iphoneos",
+      "supportedArchitectures" : [
+        "armv4t",
+        "armv5",
+        "armv6",
+        "armv7",
+        "armv7f",
+        "armv7s",
+        "armv7k",
+        "arm64",
+        "arm64e"
+      ],
+      "targetArchitecture" : "undefined_arch"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Products",
+      "derivedDataPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata",
+      "indexDataStoreFolderPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "commandLine" : {
+        "table" : {
+          "CODE_SIGNING_ALLOWED" : "NO"
+        }
+      },
+      "synthesized" : {
+        "table" : {
+          "ACTION" : "build",
+          "CLANG_COVERAGE_MAPPING" : "YES",
+          "CLANG_PROFILE_DATA_DIRECTORY" : "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/ProfileData",
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

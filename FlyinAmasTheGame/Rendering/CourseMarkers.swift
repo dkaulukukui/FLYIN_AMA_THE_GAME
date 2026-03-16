@@ -4,11 +4,14 @@ final class CourseMarkers: SKNode {
     let startLine = SKNode()
     let turnBuoy: SKSpriteNode
     private var laneBuoys: [SKSpriteNode] = []
+    private let turnBuoyHomePosition: CGPoint
+    private var turnBuoyVelocity: CGVector = .zero
 
     var level: LevelData
 
     init(level: LevelData) {
         self.level = level
+        self.turnBuoyHomePosition = level.turnBuoyPosition
         self.turnBuoy = SKSpriteNode(texture: CourseMarkers.makeTurnBuoyTexture())
         super.init()
         build()
@@ -30,6 +33,7 @@ final class CourseMarkers: SKNode {
             pole.position = CGPoint(x: CGFloat(x), y: 0)
             startLine.addChild(pole)
         }
+        startLine.position = CGPoint(x: 0, y: level.startLineY)
         addChild(startLine)
 
         turnBuoy.position = level.turnBuoyPosition
@@ -47,8 +51,45 @@ final class CourseMarkers: SKNode {
         }
     }
 
-    func update(cameraPosition: CGPoint, time: TimeInterval) {
-        position = CGPoint(x: -cameraPosition.x, y: -cameraPosition.y)
+    var currentTurnBuoyPosition: CGPoint {
+        turnBuoy.position
+    }
+
+    func applyTurnBuoyImpulse(_ impulse: CGVector) {
+        turnBuoyVelocity.dx += impulse.dx
+        turnBuoyVelocity.dy += impulse.dy
+    }
+
+    func update(cameraPosition: CGPoint, dt: CGFloat, time: TimeInterval) {
+        let frameScale = dt * 60
+        let toHome = CGVector(
+            dx: turnBuoyHomePosition.x - turnBuoy.position.x,
+            dy: turnBuoyHomePosition.y - turnBuoy.position.y
+        )
+
+        turnBuoyVelocity.dx += toHome.dx * GameConstants.buoyReturnStrength * frameScale
+        turnBuoyVelocity.dy += toHome.dy * GameConstants.buoyReturnStrength * frameScale
+        turnBuoyVelocity.dx *= max(0, 1.0 - GameConstants.buoyReturnDamping * frameScale)
+        turnBuoyVelocity.dy *= max(0, 1.0 - GameConstants.buoyReturnDamping * frameScale)
+
+        turnBuoy.position.x += turnBuoyVelocity.dx * frameScale
+        turnBuoy.position.y += turnBuoyVelocity.dy * frameScale
+
+        let offset = CGVector(
+            dx: turnBuoy.position.x - turnBuoyHomePosition.x,
+            dy: turnBuoy.position.y - turnBuoyHomePosition.y
+        )
+        let offsetLength = hypot(offset.dx, offset.dy)
+        if offsetLength > GameConstants.buoyMaxOffset {
+            let scale = GameConstants.buoyMaxOffset / offsetLength
+            turnBuoy.position = CGPoint(
+                x: turnBuoyHomePosition.x + offset.dx * scale,
+                y: turnBuoyHomePosition.y + offset.dy * scale
+            )
+            turnBuoyVelocity.dx *= 0.7
+            turnBuoyVelocity.dy *= 0.7
+        }
+
         turnBuoy.yScale = 2.5 + sin(time * 3) * 0.14
         turnBuoy.xScale = 2.5 + sin(time * 3) * 0.10
     }

@@ -1,0 +1,18 @@
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Rendering/CourseMarkers.swift":
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.dia"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.o"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.swiftdeps"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.swiftconstvalues"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/CourseMarkers.d"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Scenes/ResultsScene.swift":
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.dia"
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.o"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.d"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.swiftconstvalues"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/ResultsScene.swiftdeps"
+"/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/FlyinAmasTheGame/Scenes/GameScene.swift":
+  object: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.o"
+  diagnostics: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.dia"
+  dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.d"
+  const-values: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.swiftconstvalues"
+  swift-dependencies: "/Users/DonnyK/Documents/Xcode_Projects/FlyinAmasTheGame/.deriveddata/Build/Intermediates.noindex/FlyinAmasTheGame.build/Debug-iphoneos/FlyinAmasTheGame.build/Objects-normal/arm64/GameScene.swiftdeps"

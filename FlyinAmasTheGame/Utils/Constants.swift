@@ -18,16 +18,27 @@ struct GameConstants {
     static let lateralSlipFactor: CGFloat = 0.18
     static let steeringResponseDelayMin: CGFloat = 0.05
     static let steeringResponseDelayMax: CGFloat = 0.12
+    static let strokeTorqueScale: CGFloat = 0.80
 
     static let comfortableCruiseSpeed: CGFloat = 1.15
     static let maximumSpeed: CGFloat = 1.55
     static let instabilityThreshold: CGFloat = 1.55
 
     static let courseLengthOneWay: CGFloat = 3600.0
-    static let laneWidth: CGFloat = 125.0
+    static let laneWidth: CGFloat = 176.0
+    static let laneWarningInset: CGFloat = 22.0
     static let buoyTurnZoneRadius: CGFloat = 64.0
-    static let offCourseWarningDistance: CGFloat = 64.0
-    static let offCourseDisqualifyDistance: CGFloat = 126.0
+    static let finishLineTolerance: CGFloat = 10.0
+    static let lanePenaltySeconds: TimeInterval = 2.0
+    static let buoyPenaltySeconds: TimeInterval = 3.0
+    static let buoyPenaltyCooldown: TimeInterval = 0.9
+    static let buoyCollisionRadius: CGFloat = 30.0
+    static let buoyPushbackStrength: CGFloat = 1.15
+    static let buoyImpactSpeedMultiplier: CGFloat = 0.93
+    static let buoyAngularKick: CGFloat = 0.012
+    static let buoyReturnStrength: CGFloat = 0.06
+    static let buoyReturnDamping: CGFloat = 0.17
+    static let buoyMaxOffset: CGFloat = 20.0
 
     static let threeStarTime: TimeInterval = 115.0
     static let twoStarTime: TimeInterval = 145.0
