@@ -35,10 +35,6 @@ enum HighScoreStore {
     }
 
     private static func key(for level: LevelData) -> String {
-        let slug = level.name
-            .lowercased()
-            .replacingOccurrences(of: " ", with: "_")
-            .replacingOccurrences(of: "[^a-z0-9_]", with: "", options: .regularExpression)
-        return "high_scores_\(slug)"
+        "high_scores_\(level.scoreKey)"
     }
 }

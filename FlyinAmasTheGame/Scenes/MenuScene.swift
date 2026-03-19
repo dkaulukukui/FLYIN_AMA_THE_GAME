@@ -16,38 +16,38 @@ final class MenuScene: SKScene {
         addChild(sun)
 
         let title = SKLabelNode(fontNamed: "Menlo-Bold")
-        title.text = "OC6 OUTRIGGER"
-        title.fontSize = 30
+        title.text = "Flyin Amas, The Game"
+        title.fontSize = 28
         title.fontColor = GamePalette.uiLight
         title.position = CGPoint(x: size.width * 0.5, y: size.height * 0.65)
         addChild(title)
 
-        let subtitle = SKLabelNode(fontNamed: "Menlo")
-        subtitle.text = "THE BUOY TURN"
-        subtitle.fontSize = 20
+        let subtitle = SKLabelNode(fontNamed: "Menlo-Bold")
+        subtitle.text = "12 Level Regatta"
+        subtitle.fontSize = 22
         subtitle.fontColor = GamePalette.uiDark
         subtitle.position = CGPoint(x: size.width * 0.5, y: size.height * 0.58)
         addChild(subtitle)
 
-        let hint = SKLabelNode(fontNamed: "Menlo")
+        let hint = SKLabelNode(fontNamed: "Menlo-Bold")
         hint.text = "Tap to Race"
-        hint.fontSize = 18
+        hint.fontSize = 21
         hint.fontColor = GamePalette.surfPink
         hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.36)
         addChild(hint)
 
         let tableTitle = SKLabelNode(fontNamed: "Menlo-Bold")
         tableTitle.text = "HIGH SCORES"
-        tableTitle.fontSize = 16
+        tableTitle.fontSize = 19
         tableTitle.fontColor = GamePalette.warning
         tableTitle.position = CGPoint(x: size.width * 0.5, y: size.height * 0.26)
         addChild(tableTitle)
 
-        let scores = HighScoreStore.formattedScores(for: Level1.buoyTurn)
+        let scores = HighScoreStore.formattedScores(for: LevelCatalog.firstLevel)
         for (index, score) in scores.enumerated() {
-            let label = SKLabelNode(fontNamed: "Menlo")
+            let label = SKLabelNode(fontNamed: "Menlo-Bold")
             label.text = score
-            label.fontSize = 15
+            label.fontSize = 17
             label.fontColor = GamePalette.uiLight
             label.position = CGPoint(x: size.width * 0.5, y: size.height * (0.20 - CGFloat(index) * 0.045))
             addChild(label)
@@ -55,7 +55,7 @@ final class MenuScene: SKScene {
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let scene = GameScene(size: size, level: Level1.buoyTurn)
+        let scene = GameScene(size: size, level: LevelCatalog.firstLevel)
         scene.scaleMode = .aspectFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }

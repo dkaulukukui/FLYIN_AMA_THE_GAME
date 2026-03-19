@@ -24,6 +24,17 @@ struct GameConstants {
     static let maximumSpeed: CGFloat = 1.55
     static let instabilityThreshold: CGFloat = 1.55
 
+    static let environmentUnitsPerKnot: CGFloat = 0.018
+    static let environmentLevelStepKnots: CGFloat = 2.0
+    static let environmentLevelVarianceKnots: CGFloat = 1.0
+    static let windVariationFraction: CGFloat = 0.18
+    static let windDirectionVariation: CGFloat = 0.22
+    static let windOscillationRate: CGFloat = 0.55
+    static let windTorqueFactor: CGFloat = 2.8
+    static let windLateralInfluence: CGFloat = 0.22
+    static let windPivotOffset: CGFloat = 20.0
+    static let windPivotBlendScale: CGFloat = 0.14
+
     static let courseLengthOneWay: CGFloat = 3600.0
     static let laneWidth: CGFloat = 176.0
     static let laneWarningInset: CGFloat = 22.0
@@ -39,6 +50,12 @@ struct GameConstants {
     static let buoyReturnStrength: CGFloat = 0.06
     static let buoyReturnDamping: CGFloat = 0.17
     static let buoyMaxOffset: CGFloat = 20.0
+
+    static let pushCooldown: TimeInterval = 30.0
+    static let pushBoostDuration: TimeInterval = 10.0
+    static let pushRecoveryDuration: TimeInterval = 7.0
+    static let pushBoostMultiplier: CGFloat = 1.25
+    static let pushRecoveryMultiplier: CGFloat = 0.75
 
     static let threeStarTime: TimeInterval = 115.0
     static let twoStarTime: TimeInterval = 145.0
