@@ -72,6 +72,7 @@ final class GameScene: SKScene {
 
         hud.layout(in: size)
         input.layout(in: size)
+        input.setControlsFlipped(false)
         setupPauseUI()
         input.setEnabled(false)
         input.onStroke = { [weak self] stroke in
@@ -194,6 +195,7 @@ final class GameScene: SKScene {
 
         if !reachedBuoyGate && enteredTurnZone && state.position.y < previousPosition.y {
             reachedBuoyGate = true
+            input.setControlsFlipped(true)
             setPenaltyStatus("TURN COMPLETE")
         }
 

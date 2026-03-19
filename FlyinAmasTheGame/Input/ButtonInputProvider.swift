@@ -25,6 +25,7 @@ final class ButtonInputProvider: SKNode, InputProvider {
     private var activeTouches: [ObjectIdentifier: ActiveTouch] = [:]
     private var strokeReadyTimes: [String: TimeInterval] = [:]
     private var pushReadyTime: TimeInterval = 0
+    private var controlsFlipped = false
 
     private let gestureSideInset: CGFloat = 28
     private let gestureBandHeight: CGFloat = 228
@@ -58,6 +59,12 @@ final class ButtonInputProvider: SKNode, InputProvider {
         }
     }
 
+    func setControlsFlipped(_ flipped: Bool) {
+        guard controlsFlipped != flipped else { return }
+        controlsFlipped = flipped
+        activeTouches.removeAll()
+    }
+
     func update(currentTime: TimeInterval) {
         guard enabled else { return }
 
@@ -66,23 +73,23 @@ final class ButtonInputProvider: SKNode, InputProvider {
 
             switch touch.state {
             case .undecided:
-                guard let side = touch.side else { continue }
+                guard let displaySide = touch.side else { continue }
                 let movement = distance(from: touch.startLocation, to: touch.currentLocation)
                 guard movement <= holdMovementTolerance else { continue }
                 guard currentTime - touch.startTime >= holdDelay else { continue }
-                guard triggerStroke(.poke, side: side, now: currentTime) else { continue }
+                guard triggerStroke(.poke, displaySide: displaySide, now: currentTime) else { continue }
                 touch.state = .holdingPoke(nextReadyTime: currentTime + StrokeType.poke.cooldown)
                 activeTouches[id] = touch
 
             case .holdingPoke(let nextReadyTime):
-                guard let side = touch.side else { continue }
+                guard let displaySide = touch.side else { continue }
                 let movement = distance(from: touch.startLocation, to: touch.currentLocation)
                 guard movement <= holdMovementTolerance else {
                     activeTouches.removeValue(forKey: id)
                     continue
                 }
                 guard currentTime >= nextReadyTime else { continue }
-                guard triggerStroke(.poke, side: side, now: currentTime) else { continue }
+                guard triggerStroke(.poke, displaySide: displaySide, now: currentTime) else { continue }
                 touch.state = .holdingPoke(nextReadyTime: currentTime + StrokeType.poke.cooldown)
                 activeTouches[id] = touch
 
@@ -129,8 +136,8 @@ final class ButtonInputProvider: SKNode, InputProvider {
                     if triggerPush(now: now) {
                         activeTouch.state = .consumed
                     }
-                } else if let side = activeTouch.side, isJStrokeSwipe(translation: translation, side: side) {
-                    if triggerStroke(.jStroke, side: side, now: now) {
+                } else if let displaySide = activeTouch.side, isJStrokeSwipe(translation: translation, side: displaySide) {
+                    if triggerStroke(.jStroke, displaySide: displaySide, now: now) {
                         activeTouch.state = .consumed
                     }
                 }
@@ -174,7 +181,7 @@ final class ButtonInputProvider: SKNode, InputProvider {
                 if duration <= 0.24,
                    movement <= tapMovementTolerance,
                    let paddleSide,
-                   triggerStroke(.regular, side: paddleSide, now: now) {
+                   triggerStroke(.regular, displaySide: paddleSide, now: now) {
                     consumedAny = true
                 }
 
@@ -189,15 +196,16 @@ final class ButtonInputProvider: SKNode, InputProvider {
         return consumedAny
     }
 
-    private func triggerStroke(_ type: StrokeType, side: CanoeSide, now: TimeInterval) -> Bool {
-        let key = "\(side.rawValue)_\(type.rawValue)"
+    private func triggerStroke(_ type: StrokeType, displaySide: CanoeSide, now: TimeInterval) -> Bool {
+        let actualSide = mappedStrokeSide(for: displaySide)
+        let key = "\(actualSide.rawValue)_\(type.rawValue)"
         guard now >= (strokeReadyTimes[key] ?? 0) else { return false }
 
         strokeReadyTimes[key] = now + type.cooldown
-        flashIndicator(for: type, side: side)
+        flashIndicator(for: type, side: displaySide)
         let generator = UIImpactFeedbackGenerator(style: type == .poke ? .medium : .light)
         generator.impactOccurred()
-        onStroke?(StrokeInput(type: type, side: side, timestamp: now))
+        onStroke?(StrokeInput(type: type, side: actualSide, timestamp: now))
         return true
     }
 
@@ -313,6 +321,11 @@ final class ButtonInputProvider: SKNode, InputProvider {
         if location.x < 0 { return .left }
         if location.x > 0 { return .right }
         return nil
+    }
+
+    private func mappedStrokeSide(for displaySide: CanoeSide) -> CanoeSide {
+        guard controlsFlipped else { return displaySide }
+        return displaySide == .left ? .right : .left
     }
 
     private func isJStrokeSwipe(translation: CGVector, side: CanoeSide) -> Bool {

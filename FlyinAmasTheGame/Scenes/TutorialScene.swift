@@ -28,10 +28,11 @@ final class TutorialScene: SKScene {
                 "Swipe left on right: Right J-Stroke",
                 "Hold left or right: Poke",
                 "Swipe up below canoe: PUSH boost",
-                "Tap top-middle area: Pause"
+                "Tap top-middle area: Pause",
+                "After the buoy, left/right controls swap"
             ],
             center: CGPoint(x: size.width * 0.5, y: size.height * 0.66),
-            panelSize: CGSize(width: min(size.width - 36, 360), height: 220)
+            panelSize: CGSize(width: min(size.width - 36, 360), height: 244)
         )
 
         addPanel(
