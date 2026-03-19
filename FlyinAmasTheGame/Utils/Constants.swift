@@ -57,6 +57,14 @@ struct GameConstants {
     static let pushBoostMultiplier: CGFloat = 1.25
     static let pushRecoveryMultiplier: CGFloat = 0.75
 
+    static let staminaPassiveFloor: CGFloat = 0.60
+    static let staminaPassiveDrainDuration: TimeInterval = 120.0
+    static let staminaPushCost: CGFloat = 0.10
+    static let staminaPokeCostPerSecond: CGFloat = 0.01
+    static let staminaJStrokeCost: CGFloat = 0.002
+    static let minimumCruiseFactorAtZeroStamina: CGFloat = 0.55
+    static let minimumRecoveryFactorAtZeroStamina: CGFloat = 0.20
+
     static let threeStarTime: TimeInterval = 115.0
     static let twoStarTime: TimeInterval = 145.0
 }

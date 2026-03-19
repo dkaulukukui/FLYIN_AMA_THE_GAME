@@ -26,6 +26,11 @@ enum HighScoreStore {
         }
     }
 
+    static func bestFormattedScore(for level: LevelData) -> String {
+        guard let best = scores(for: level).first else { return "NO TIME" }
+        return formattedTime(best)
+    }
+
     static func formattedTime(_ value: TimeInterval) -> String {
         let total = Int(value)
         let minutes = total / 60

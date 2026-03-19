@@ -166,12 +166,15 @@ final class ButtonInputProvider: SKNode, InputProvider {
 
             switch activeTouch.state {
             case .undecided:
-                guard let side = activeTouch.side else { continue }
                 let endLocation = touch.location(in: node)
                 let duration = now - activeTouch.startTime
                 let movement = distance(from: activeTouch.startLocation, to: endLocation)
+                let paddleSide = paddleSide(for: activeTouch.startLocation) ?? paddleSide(for: endLocation)
 
-                if duration <= 0.24 && movement <= tapMovementTolerance && triggerStroke(.regular, side: side, now: now) {
+                if duration <= 0.24,
+                   movement <= tapMovementTolerance,
+                   let paddleSide,
+                   triggerStroke(.regular, side: paddleSide, now: now) {
                     consumedAny = true
                 }
 
@@ -305,6 +308,13 @@ final class ButtonInputProvider: SKNode, InputProvider {
         return nil
     }
 
+    private func paddleSide(for location: CGPoint) -> CanoeSide? {
+        guard paddleGestureRect.contains(location) else { return nil }
+        if location.x < 0 { return .left }
+        if location.x > 0 { return .right }
+        return nil
+    }
+
     private func isJStrokeSwipe(translation: CGVector, side: CanoeSide) -> Bool {
         guard abs(translation.dx) > abs(translation.dy) * 1.2 else { return false }
         switch side {
@@ -326,6 +336,15 @@ final class ButtonInputProvider: SKNode, InputProvider {
             y: canoeScreenPosition.y - gestureBandHeight * 0.5,
             width: sceneSize.width,
             height: gestureBandHeight
+        )
+    }
+
+    private var paddleGestureRect: CGRect {
+        CGRect(
+            x: -sceneSize.width * 0.5,
+            y: -sceneSize.height * 0.5,
+            width: sceneSize.width,
+            height: sceneSize.height * (2.0 / 3.0)
         )
     }
 

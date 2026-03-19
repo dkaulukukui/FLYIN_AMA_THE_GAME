@@ -16,6 +16,7 @@ final class CanoePhysics {
         var velocityDirection: CGFloat = 0.0
         var lastStroke: StrokeInput?
         var instability: CGFloat = 0.0
+        var crewStamina: CGFloat = 1.0
     }
 
     private struct PendingTorque {
@@ -33,15 +34,19 @@ final class CanoePhysics {
     private var torqueQueue: [PendingTorque] = []
     private var environment = Environment()
     private var pushState: PushState = .inactive
+    private var baselineStamina: CGFloat = 1.0
+    private var exertionPenalty: CGFloat = 0.0
 
     init() {
         reset(position: .zero, heading: 0)
     }
 
     func reset(position: CGPoint, heading: CGFloat) {
-        state = State(position: position, heading: heading, angularVelocity: 0, speed: GameConstants.comfortableCruiseSpeed, lateralDrift: 0, velocityDirection: heading, lastStroke: nil, instability: 0)
+        state = State(position: position, heading: heading, angularVelocity: 0, speed: GameConstants.comfortableCruiseSpeed, lateralDrift: 0, velocityDirection: heading, lastStroke: nil, instability: 0, crewStamina: 1.0)
         torqueQueue.removeAll()
         pushState = .inactive
+        baselineStamina = 1.0
+        exertionPenalty = 0.0
     }
 
     func setEnvironment(current: CGVector, wind: CGVector) {
@@ -64,10 +69,12 @@ final class CanoePhysics {
         ))
 
         state.lastStroke = input
+        applyStaminaCost(for: input.type)
     }
 
     func activatePush() {
         pushState = .boost(remaining: GameConstants.pushBoostDuration)
+        applyExertionCost(GameConstants.staminaPushCost)
     }
 
     func applyEnvironmentalPush(_ push: CGVector, speedMultiplier: CGFloat, angularImpulse: CGFloat) {
@@ -95,6 +102,7 @@ final class CanoePhysics {
         let bowAnchorBeforeTurn = bowAnchorPoint()
         let windCrossflow = windCrossflow()
         updatePushState(dt: TimeInterval(dt))
+        drainBaselineStamina(dt: TimeInterval(dt))
         let effectiveSpeed = self.effectiveSpeed
 
         for i in torqueQueue.indices.reversed() {
@@ -110,7 +118,9 @@ final class CanoePhysics {
         }
         appliedTorque += windCrossflow * GameConstants.windTorqueFactor
 
-        let baselineAcceleration = GameConstants.passiveForwardAcceleration * (GameConstants.comfortableCruiseSpeed - state.speed)
+        let cruiseTarget = targetCruiseSpeed(for: state.crewStamina)
+        let recoveryAcceleration = GameConstants.passiveForwardAcceleration * recoveryFactor(for: state.crewStamina)
+        let baselineAcceleration = recoveryAcceleration * (cruiseTarget - state.speed)
         let dragForce = -GameConstants.waterDragCoefficient * state.speed * abs(state.speed)
         let acceleration = baselineAcceleration + dragForce / GameConstants.canoeMass
         state.speed = max(0, min(GameConstants.maximumSpeed, state.speed + acceleration * dt))
@@ -159,6 +169,45 @@ final class CanoePhysics {
         case .recovery:
             return GameConstants.pushRecoveryMultiplier
         }
+    }
+
+    private func applyStaminaCost(for strokeType: StrokeType) {
+        switch strokeType {
+        case .regular:
+            break
+        case .jStroke:
+            applyExertionCost(GameConstants.staminaJStrokeCost)
+        case .poke:
+            applyExertionCost(GameConstants.staminaPokeCostPerSecond * CGFloat(strokeType.cooldown))
+        }
+    }
+
+    private func applyExertionCost(_ cost: CGFloat) {
+        exertionPenalty = min(1.0, exertionPenalty + cost)
+        refreshCrewStamina()
+    }
+
+    private func drainBaselineStamina(dt: TimeInterval) {
+        let totalDrain = 1.0 - GameConstants.staminaPassiveFloor
+        let drainPerSecond = totalDrain / max(1.0, CGFloat(GameConstants.staminaPassiveDrainDuration))
+        baselineStamina = max(GameConstants.staminaPassiveFloor, baselineStamina - drainPerSecond * CGFloat(dt))
+        refreshCrewStamina()
+    }
+
+    private func refreshCrewStamina() {
+        state.crewStamina = max(0, baselineStamina - exertionPenalty)
+    }
+
+    private func targetCruiseSpeed(for stamina: CGFloat) -> CGFloat {
+        GameConstants.comfortableCruiseSpeed * cruiseFactor(for: stamina)
+    }
+
+    private func cruiseFactor(for stamina: CGFloat) -> CGFloat {
+        GameConstants.minimumCruiseFactorAtZeroStamina + (1.0 - GameConstants.minimumCruiseFactorAtZeroStamina) * stamina
+    }
+
+    private func recoveryFactor(for stamina: CGFloat) -> CGFloat {
+        GameConstants.minimumRecoveryFactorAtZeroStamina + (1.0 - GameConstants.minimumRecoveryFactorAtZeroStamina) * stamina
     }
 
     private func updatePushState(dt: TimeInterval) {

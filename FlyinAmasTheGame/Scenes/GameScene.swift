@@ -223,6 +223,8 @@ final class GameScene: SKScene {
             elapsed: raceTime,
             penalties: penaltyTime,
             lastStroke: physicsModel.state.lastStroke,
+            crewStamina: physicsModel.state.crewStamina,
+            levelNumber: level.number,
             current: level.waterCurrent,
             wind: currentWind,
             status: status
@@ -465,7 +467,12 @@ final class GameScene: SKScene {
 
     private func isPauseTap(_ location: CGPoint) -> Bool {
         guard !raceFinished else { return false }
-        let pauseRect = CGRect(x: -68, y: -84, width: 136, height: 168)
+        let pauseRect = CGRect(
+            x: -92,
+            y: size.height / 6.0,
+            width: 184,
+            height: size.height / 3.0
+        )
         return pauseRect.contains(location)
     }
 

@@ -1,6 +1,10 @@
 import SpriteKit
 
 final class MenuScene: SKScene {
+    private let startButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
+    private let tutorialButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
+    private let highScoresButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
+
     override func didMove(to view: SKView) {
         backgroundColor = GamePalette.oceanA
         removeAllChildren()
@@ -23,40 +27,60 @@ final class MenuScene: SKScene {
         addChild(title)
 
         let subtitle = SKLabelNode(fontNamed: "Menlo-Bold")
-        subtitle.text = "12 Level Regatta"
+        subtitle.text = "Regatta Season"
         subtitle.fontSize = 22
         subtitle.fontColor = GamePalette.uiDark
         subtitle.position = CGPoint(x: size.width * 0.5, y: size.height * 0.58)
         addChild(subtitle)
 
-        let hint = SKLabelNode(fontNamed: "Menlo-Bold")
-        hint.text = "Tap to Race"
-        hint.fontSize = 21
-        hint.fontColor = GamePalette.surfPink
-        hint.position = CGPoint(x: size.width * 0.5, y: size.height * 0.36)
-        addChild(hint)
+        configureButton(startButton, title: "START REGATTA", fillColor: GamePalette.surfPink)
+        startButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.39)
+        startButton.name = "start_button"
+        addChild(startButton)
 
-        let tableTitle = SKLabelNode(fontNamed: "Menlo-Bold")
-        tableTitle.text = "HIGH SCORES"
-        tableTitle.fontSize = 19
-        tableTitle.fontColor = GamePalette.warning
-        tableTitle.position = CGPoint(x: size.width * 0.5, y: size.height * 0.26)
-        addChild(tableTitle)
+        configureButton(tutorialButton, title: "TUTORIAL", fillColor: GamePalette.warning)
+        tutorialButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.31)
+        tutorialButton.name = "tutorial_button"
+        addChild(tutorialButton)
 
-        let scores = HighScoreStore.formattedScores(for: LevelCatalog.firstLevel)
-        for (index, score) in scores.enumerated() {
-            let label = SKLabelNode(fontNamed: "Menlo-Bold")
-            label.text = score
-            label.fontSize = 17
-            label.fontColor = GamePalette.uiLight
-            label.position = CGPoint(x: size.width * 0.5, y: size.height * (0.20 - CGFloat(index) * 0.045))
-            addChild(label)
-        }
+        configureButton(highScoresButton, title: "HIGH SCORES", fillColor: GamePalette.sunOrange)
+        highScoresButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.23)
+        highScoresButton.name = "high_scores_button"
+        addChild(highScoresButton)
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let scene = GameScene(size: size, level: LevelCatalog.firstLevel)
+        guard let touch = touches.first else { return }
+        let location = touch.location(in: self)
+        let tappedNodes = nodes(at: location)
+
+        let scene: SKScene
+        if tappedNodes.contains(where: { $0.name == "tutorial_button" || $0.parent?.name == "tutorial_button" }) {
+            scene = TutorialScene(size: size)
+        } else if tappedNodes.contains(where: { $0.name == "high_scores_button" || $0.parent?.name == "high_scores_button" }) {
+            scene = HighScoreScene(size: size)
+        } else if tappedNodes.contains(where: { $0.name == "start_button" || $0.parent?.name == "start_button" }) {
+            scene = GameScene(size: size, level: LevelCatalog.firstLevel)
+        } else {
+            return
+        }
+
         scene.scaleMode = .aspectFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
+    }
+
+    private func configureButton(_ button: SKShapeNode, title: String, fillColor: SKColor) {
+        button.fillColor = fillColor.withAlphaComponent(0.92)
+        button.strokeColor = GamePalette.uiLight
+        button.lineWidth = 3
+
+        let label = SKLabelNode(fontNamed: "Menlo-Bold")
+        label.text = title
+        label.fontSize = 18
+        label.fontColor = title == "TUTORIAL" || title == "HIGH SCORES" ? GamePalette.uiDark : GamePalette.uiLight
+        label.verticalAlignmentMode = .center
+        label.position = CGPoint(x: 0, y: -5)
+        label.zPosition = 1
+        button.addChild(label)
     }
 }

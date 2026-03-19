@@ -3,17 +3,22 @@ import SpriteKit
 final class HUD: SKNode {
     private let speedBar = SKSpriteNode(color: GamePalette.success, size: CGSize(width: 4, height: 14))
     private let speedFrame = SKShapeNode(rectOf: CGSize(width: 144, height: 44), cornerRadius: 8)
-    private let currentFrame = SKShapeNode(rectOf: CGSize(width: 144, height: 42), cornerRadius: 8)
-    private let windFrame = SKShapeNode(rectOf: CGSize(width: 144, height: 42), cornerRadius: 8)
+    private let currentFrame = SKShapeNode(rectOf: CGSize(width: 90, height: 42), cornerRadius: 8)
+    private let windFrame = SKShapeNode(rectOf: CGSize(width: 90, height: 42), cornerRadius: 8)
+    private let staminaFrame = SKShapeNode(rectOf: CGSize(width: 144, height: 42), cornerRadius: 8)
     private let timerFrame = SKShapeNode(rectOf: CGSize(width: 152, height: 62), cornerRadius: 8)
     private let speedTitleLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let currentTitleLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let windTitleLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let staminaTitleLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let currentArrow = SKShapeNode()
     private let windArrow = SKShapeNode()
+    private let staminaBarBackground = SKShapeNode(rectOf: CGSize(width: 96, height: 12), cornerRadius: 5)
+    private let staminaBar = SKSpriteNode(color: GamePalette.success, size: CGSize(width: 4, height: 10))
     private let timerTitleLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let timerLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let penaltyLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let levelLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let statusLabel = SKLabelNode(fontNamed: "Menlo-Bold")
 
     override init() {
@@ -46,12 +51,15 @@ final class HUD: SKNode {
 
         setupEnvironmentFrame(currentFrame, position: CGPoint(x: -116, y: -32))
         setupEnvironmentFrame(windFrame, position: CGPoint(x: -116, y: -80))
+        setupEnvironmentFrame(staminaFrame, position: CGPoint(x: -116, y: -128))
 
         setupEnvironmentLabel(currentTitleLabel, text: "CURRENT", position: CGPoint(x: -180, y: -22))
         setupEnvironmentLabel(windTitleLabel, text: "WIND", position: CGPoint(x: -180, y: -70))
+        setupEnvironmentLabel(staminaTitleLabel, text: "STAMINA", position: CGPoint(x: -180, y: -118))
 
         setupArrow(currentArrow, position: CGPoint(x: -116, y: -32))
         setupArrow(windArrow, position: CGPoint(x: -116, y: -80))
+        setupStaminaBar()
 
         timerFrame.strokeColor = GamePalette.uiLight
         timerFrame.fillColor = GamePalette.uiDark.withAlphaComponent(0.82)
@@ -75,14 +83,53 @@ final class HUD: SKNode {
         penaltyLabel.position = CGPoint(x: 124, y: -13)
         addChild(penaltyLabel)
 
+        levelLabel.fontSize = 16
+        levelLabel.fontColor = GamePalette.sunOrange
+        levelLabel.position = CGPoint(x: 0, y: -30)
+        addChild(levelLabel)
+
         statusLabel.fontSize = 19
         statusLabel.fontColor = GamePalette.surfPink
-        statusLabel.position = CGPoint(x: 0, y: -120)
+        statusLabel.position = CGPoint(x: 0, y: -168)
         addChild(statusLabel)
     }
 
     func layout(in size: CGSize) {
         position = CGPoint(x: 0, y: size.height * 0.5 - 104)
+
+        let sideInset: CGFloat = 18
+        let topPanelHalfWidth: CGFloat = 45
+        let bottomPanelHalfWidth: CGFloat = 72
+        let topPanelCenterY: CGFloat = 18
+        let topLeftCenterX = -size.width * 0.5 + sideInset + topPanelHalfWidth
+        let topRightCenterX = size.width * 0.5 - sideInset - topPanelHalfWidth
+        let bottomPanelCenterY = -size.height + 182
+        let leftPanelCenterX = -size.width * 0.5 + sideInset + bottomPanelHalfWidth
+        let rightPanelCenterX = size.width * 0.5 - sideInset - bottomPanelHalfWidth
+        let centerX: CGFloat = 0
+
+        currentFrame.position = CGPoint(x: topLeftCenterX, y: topPanelCenterY)
+        currentTitleLabel.position = CGPoint(x: topLeftCenterX - 37, y: topPanelCenterY + 10)
+        currentArrow.position = CGPoint(x: topLeftCenterX, y: topPanelCenterY - 5)
+
+        windFrame.position = CGPoint(x: topRightCenterX, y: topPanelCenterY)
+        windTitleLabel.position = CGPoint(x: topRightCenterX - 37, y: topPanelCenterY + 10)
+        windArrow.position = CGPoint(x: topRightCenterX, y: topPanelCenterY - 5)
+
+        timerFrame.position = CGPoint(x: centerX, y: topPanelCenterY - 1)
+        timerTitleLabel.position = CGPoint(x: centerX, y: topPanelCenterY + 13)
+        timerLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 7)
+        penaltyLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 23)
+        levelLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 52)
+
+        speedFrame.position = CGPoint(x: leftPanelCenterX, y: bottomPanelCenterY)
+        speedTitleLabel.position = CGPoint(x: leftPanelCenterX - 64, y: bottomPanelCenterY + 6)
+        speedBar.position = CGPoint(x: leftPanelCenterX - 64, y: bottomPanelCenterY - 10)
+
+        staminaFrame.position = CGPoint(x: rightPanelCenterX, y: bottomPanelCenterY)
+        staminaTitleLabel.position = CGPoint(x: rightPanelCenterX - 64, y: bottomPanelCenterY + 6)
+        staminaBarBackground.position = CGPoint(x: rightPanelCenterX, y: bottomPanelCenterY - 10)
+        staminaBar.position = CGPoint(x: rightPanelCenterX - 48, y: bottomPanelCenterY - 10)
     }
 
     func update(
@@ -91,6 +138,8 @@ final class HUD: SKNode {
         elapsed: TimeInterval,
         penalties: TimeInterval,
         lastStroke: StrokeInput?,
+        crewStamina: CGFloat,
+        levelNumber: Int,
         current: CGVector,
         wind: CGVector,
         status: String?
@@ -99,8 +148,10 @@ final class HUD: SKNode {
 
         timerLabel.text = Self.formatTime(elapsed)
         penaltyLabel.text = penalties > 0 ? "Penalty +\(String(format: "%.1f", penalties))s" : "Penalty +0.0s"
+        levelLabel.text = "LEVEL \(levelNumber)"
         updateArrow(currentArrow, with: current)
         updateArrow(windArrow, with: wind)
+        updateStaminaBar(crewStamina)
         statusLabel.text = status
     }
 
@@ -131,6 +182,24 @@ final class HUD: SKNode {
         arrow.strokeColor = GamePalette.oceanB
         arrow.fillColor = GamePalette.oceanB
         addChild(arrow)
+    }
+
+    private func setupStaminaBar() {
+        staminaBarBackground.fillColor = GamePalette.panelShadow
+        staminaBarBackground.strokeColor = GamePalette.uiLight.withAlphaComponent(0.55)
+        staminaBarBackground.lineWidth = 2
+        staminaBarBackground.position = CGPoint(x: -116, y: -136)
+        addChild(staminaBarBackground)
+
+        staminaBar.anchorPoint = CGPoint(x: 0, y: 0.5)
+        staminaBar.position = CGPoint(x: -164, y: -136)
+        addChild(staminaBar)
+    }
+
+    private func updateStaminaBar(_ stamina: CGFloat) {
+        let clamped = min(max(stamina, 0), 1)
+        staminaBar.size.width = max(4, 96 * clamped)
+        staminaBar.color = Self.staminaColor(for: clamped)
     }
 
     private func updateArrow(_ arrow: SKShapeNode, with vector: CGVector) {
@@ -192,6 +261,17 @@ final class HUD: SKNode {
             blue: fromBlue + (toBlue - fromBlue) * clamped,
             alpha: fromAlpha + (toAlpha - fromAlpha) * clamped
         )
+    }
+
+    private static func staminaColor(for stamina: CGFloat) -> SKColor {
+        switch stamina {
+        case ..<0.35:
+            return interpolateColor(from: GamePalette.danger, to: GamePalette.warning, fraction: stamina / 0.35)
+        case ..<0.7:
+            return interpolateColor(from: GamePalette.warning, to: GamePalette.success, fraction: (stamina - 0.35) / 0.35)
+        default:
+            return GamePalette.success
+        }
     }
 
     private static func arrowPath() -> CGPath {
