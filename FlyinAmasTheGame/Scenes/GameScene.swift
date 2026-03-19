@@ -413,6 +413,20 @@ final class GameScene: SKScene {
         input.setEnabled(raceStarted && !gameplayPaused)
     }
 
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard !gameplayPaused else { return }
+        input.handleTouchesBegan(touches, in: cameraNode)
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard !gameplayPaused else { return }
+        input.handleTouchesMoved(touches, in: cameraNode)
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        input.handleTouchesCancelled(touches)
+    }
+
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
         let location = touch.location(in: cameraNode)
@@ -437,6 +451,10 @@ final class GameScene: SKScene {
             let scene = MenuScene(size: size)
             scene.scaleMode = .aspectFill
             view?.presentScene(scene, transition: .fade(withDuration: 0.35))
+            return
+        }
+
+        if !gameplayPaused && input.handleTouchesEnded(touches, in: cameraNode) {
             return
         }
 

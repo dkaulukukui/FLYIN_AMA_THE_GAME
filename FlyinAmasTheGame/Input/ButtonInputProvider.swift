@@ -5,265 +5,346 @@ final class ButtonInputProvider: SKNode, InputProvider {
     var onStroke: ((StrokeInput) -> Void)?
     var onPush: (() -> Void)?
 
-    private class CooldownButton: SKSpriteNode {
-        var nextReadyTime: TimeInterval = 0
-        let cooldownDuration: TimeInterval
-        let label = SKLabelNode(fontNamed: "Menlo-Bold")
-        let fillNode = SKSpriteNode(color: GamePalette.success.withAlphaComponent(0.35), size: .zero)
-
-        init(size: CGSize, title: String, cooldownDuration: TimeInterval, fillColor: UIColor) {
-            self.cooldownDuration = cooldownDuration
-            super.init(texture: nil, color: GamePalette.panelFill, size: size)
-            isUserInteractionEnabled = false
-            anchorPoint = CGPoint(x: 0.5, y: 0.5)
-            label.text = title
-            label.fontSize = 17
-            label.fontColor = GamePalette.uiDark
-            label.verticalAlignmentMode = .center
-            label.zPosition = 2
-            addChild(label)
-            fillNode.anchorPoint = CGPoint(x: 0.5, y: 0.5)
-            fillNode.color = fillColor
-            fillNode.zPosition = 1
-            addChild(fillNode)
-            colorBlendFactor = 1.0
-            let border = SKShapeNode(rectOf: size, cornerRadius: 6)
-            border.strokeColor = GamePalette.uiDark
-            border.lineWidth = 3
-            border.zPosition = 3
-            addChild(border)
-        }
-
-        required init?(coder aDecoder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-
-        func refresh(currentTime: TimeInterval) {
-            let remaining = max(0, nextReadyTime - currentTime)
-            let fraction = max(0, min(1, 1 - remaining / cooldownDuration))
-            alpha = remaining > 0 ? 0.5 : 1.0
-            fillNode.size = CGSize(width: size.width * fraction, height: size.height)
-        }
+    private enum TouchState {
+        case undecided
+        case holdingPoke(nextReadyTime: TimeInterval)
+        case consumed
     }
 
-    private final class StrokeButton: CooldownButton {
-        let strokeType: StrokeType
-        let side: CanoeSide
-
-        init(strokeType: StrokeType, side: CanoeSide, size: CGSize) {
-            self.strokeType = strokeType
-            self.side = side
-            let fillColor = strokeType == .poke ? GamePalette.danger.withAlphaComponent(0.45) : GamePalette.success.withAlphaComponent(0.35)
-            super.init(size: size, title: strokeType.buttonTitle, cooldownDuration: strokeType.cooldown, fillColor: fillColor)
-        }
-
-        required init?(coder aDecoder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-    }
-
-    private final class PushButton: CooldownButton {
-        init() {
-            super.init(
-                size: CGSize(width: 72, height: 36),
-                title: "PUSH",
-                cooldownDuration: GameConstants.pushCooldown,
-                fillColor: GamePalette.sunOrange.withAlphaComponent(0.45)
-            )
-            label.fontSize = 14
-        }
-
-        required init?(coder aDecoder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-    }
-
-    private final class SidePanel: SKNode {
-        let side: CanoeSide
-        let title = SKLabelNode(fontNamed: "Menlo-Bold")
-        let background = SKShapeNode(rectOf: CGSize(width: 140, height: 202), cornerRadius: 10)
-        var buttons: [StrokeButton] = []
-
-        init(side: CanoeSide) {
-            self.side = side
-            super.init()
-            background.fillColor = GamePalette.uiDark.withAlphaComponent(0.28)
-            background.strokeColor = GamePalette.uiLight
-            background.lineWidth = 3
-            background.zPosition = -1
-            addChild(background)
-
-            title.text = side == .left ? "LEFT" : "RIGHT"
-            title.fontSize = 16
-            title.fontColor = GamePalette.uiLight
-            title.verticalAlignmentMode = .center
-            addChild(title)
-        }
-
-        required init?(coder aDecoder: NSCoder) {
-            fatalError("init(coder:) has not been implemented")
-        }
+    private struct ActiveTouch {
+        var startLocation: CGPoint
+        var currentLocation: CGPoint
+        var startTime: TimeInterval
+        var side: CanoeSide?
+        var state: TouchState
     }
 
     private var enabled = true
-    private var buttons: [StrokeButton] = []
-    private var cooldownButtons: [CooldownButton] = []
-    private var activePokeTouches: [ObjectIdentifier: StrokeButton] = [:]
-    private let leftPanel = SidePanel(side: .left)
-    private let rightPanel = SidePanel(side: .right)
-    private let pushButton = PushButton()
+    private var sceneSize: CGSize = .zero
+    private var canoeScreenPosition: CGPoint = .zero
+    private var activeTouches: [ObjectIdentifier: ActiveTouch] = [:]
+    private var strokeReadyTimes: [String: TimeInterval] = [:]
+    private var pushReadyTime: TimeInterval = 0
+
+    private let gestureSideInset: CGFloat = 28
+    private let gestureBandHeight: CGFloat = 228
+    private let holdDelay: TimeInterval = 0.34
+    private let tapMovementTolerance: CGFloat = 18
+    private let swipeThreshold: CGFloat = 40
+    private let pushSwipeThreshold: CGFloat = 56
+    private let holdMovementTolerance: CGFloat = 18
 
     override init() {
         super.init()
-        isUserInteractionEnabled = true
         zPosition = 300
-        setupButtons()
+        isUserInteractionEnabled = false
     }
 
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    private func setupButtons() {
-        addChild(leftPanel)
-        addChild(rightPanel)
-        addChild(pushButton)
-
-        let types: [StrokeType] = [.regular, .jStroke, .poke]
-        let panels: [SidePanel] = [leftPanel, rightPanel]
-
-        for panel in panels {
-            for (index, type) in types.enumerated() {
-                let button = StrokeButton(strokeType: type, side: panel.side, size: CGSize(width: 118, height: 40))
-                button.position = CGPoint(x: 0, y: 32 - CGFloat(index * 52))
-                panel.addChild(button)
-                panel.buttons.append(button)
-                buttons.append(button)
-                cooldownButtons.append(button)
-            }
-        }
-        cooldownButtons.append(pushButton)
-    }
-
     func layout(in size: CGSize) {
-        // Camera children are positioned around the viewport center, so a large
-        // negative y offset moves the panels toward the bottom edge of the screen.
-        position = CGPoint(x: 0, y: -size.height * 0.5 + 126)
-        let sideOffset = min(size.width * 0.32, size.width * 0.5 - 84)
-        leftPanel.position = CGPoint(x: -sideOffset, y: 0)
-        rightPanel.position = CGPoint(x: sideOffset, y: 0)
-        leftPanel.title.position = CGPoint(x: 0, y: 84)
-        rightPanel.title.position = CGPoint(x: 0, y: 84)
-        pushButton.position = CGPoint(x: 0, y: -83)
+        sceneSize = size
+        position = .zero
+        canoeScreenPosition = CGPoint(x: 0, y: -size.height / 6.0)
     }
 
     func setEnabled(_ enabled: Bool) {
         self.enabled = enabled
         alpha = enabled ? 1.0 : 0.55
+        if !enabled {
+            activeTouches.removeAll()
+        }
     }
 
     func update(currentTime: TimeInterval) {
-        cooldownButtons.forEach { $0.refresh(currentTime: currentTime) }
-
-        for button in activePokeTouches.values {
-            guard currentTime >= button.nextReadyTime else { continue }
-            trigger(button: button, now: currentTime)
-        }
-    }
-
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard enabled else { return }
 
-        let now = CACurrentMediaTime()
-        for touch in touches {
-            let id = ObjectIdentifier(touch)
-            if let pushButton = pushButton(at: touch.location(in: self)) {
-                trigger(pushButton: pushButton, now: now)
-                continue
-            }
-            guard let button = button(at: touch.location(in: self)) else { continue }
-            trigger(button: button, now: now)
-            if button.strokeType == .poke {
-                activePokeTouches[id] = button
-            }
-        }
-    }
+        for id in activeTouches.keys.sorted(by: { "\($0)" < "\($1)" }) {
+            guard var touch = activeTouches[id] else { continue }
 
-    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard enabled else { return }
+            switch touch.state {
+            case .undecided:
+                guard let side = touch.side else { continue }
+                let movement = distance(from: touch.startLocation, to: touch.currentLocation)
+                guard movement <= holdMovementTolerance else { continue }
+                guard currentTime - touch.startTime >= holdDelay else { continue }
+                guard triggerStroke(.poke, side: side, now: currentTime) else { continue }
+                touch.state = .holdingPoke(nextReadyTime: currentTime + StrokeType.poke.cooldown)
+                activeTouches[id] = touch
 
-        let now = CACurrentMediaTime()
-        for touch in touches {
-            let id = ObjectIdentifier(touch)
-            let hoveredButton = button(at: touch.location(in: self))
-
-            if let activeButton = activePokeTouches[id], hoveredButton !== activeButton {
-                activePokeTouches.removeValue(forKey: id)
-            }
-
-            if let hoveredButton, hoveredButton.strokeType == .poke {
-                if activePokeTouches[id] !== hoveredButton {
-                    activePokeTouches[id] = hoveredButton
-                    trigger(button: hoveredButton, now: now)
+            case .holdingPoke(let nextReadyTime):
+                guard let side = touch.side else { continue }
+                let movement = distance(from: touch.startLocation, to: touch.currentLocation)
+                guard movement <= holdMovementTolerance else {
+                    activeTouches.removeValue(forKey: id)
+                    continue
                 }
+                guard currentTime >= nextReadyTime else { continue }
+                guard triggerStroke(.poke, side: side, now: currentTime) else { continue }
+                touch.state = .holdingPoke(nextReadyTime: currentTime + StrokeType.poke.cooldown)
+                activeTouches[id] = touch
+
+            case .consumed:
+                break
             }
         }
     }
 
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+    func handleTouchesBegan(_ touches: Set<UITouch>, in node: SKNode) {
+        guard enabled else { return }
+
+        let now = CACurrentMediaTime()
+        for touch in touches {
+            let location = touch.location(in: node)
+            activeTouches[ObjectIdentifier(touch)] = ActiveTouch(
+                startLocation: location,
+                currentLocation: location,
+                startTime: now,
+                side: gestureSide(for: location),
+                state: .undecided
+            )
+        }
+    }
+
+    func handleTouchesMoved(_ touches: Set<UITouch>, in node: SKNode) {
+        guard enabled else { return }
+
+        let now = CACurrentMediaTime()
+        for touch in touches {
+            let id = ObjectIdentifier(touch)
+            guard var activeTouch = activeTouches[id] else { continue }
+
+            activeTouch.currentLocation = touch.location(in: node)
+
+            switch activeTouch.state {
+            case .undecided:
+                let translation = CGVector(
+                    dx: activeTouch.currentLocation.x - activeTouch.startLocation.x,
+                    dy: activeTouch.currentLocation.y - activeTouch.startLocation.y
+                )
+
+                if isPushSwipe(translation: translation, startLocation: activeTouch.startLocation) {
+                    if triggerPush(now: now) {
+                        activeTouch.state = .consumed
+                    }
+                } else if let side = activeTouch.side, isJStrokeSwipe(translation: translation, side: side) {
+                    if triggerStroke(.jStroke, side: side, now: now) {
+                        activeTouch.state = .consumed
+                    }
+                }
+
+            case .holdingPoke:
+                activeTouch.currentLocation = touch.location(in: node)
+
+            case .consumed:
+                break
+            }
+
+            activeTouches[id] = activeTouch
+        }
+    }
+
+    func handleTouchesCancelled(_ touches: Set<UITouch>) {
         clearTouches(touches)
     }
 
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        clearTouches(touches)
-    }
+    @discardableResult
+    func handleTouchesEnded(_ touches: Set<UITouch>, in node: SKNode) -> Bool {
+        guard enabled else {
+            clearTouches(touches)
+            return false
+        }
 
-    private func button(at point: CGPoint) -> StrokeButton? {
-        for node in nodes(at: point) {
-            if let button = node as? StrokeButton ?? node.parent as? StrokeButton {
-                return button
+        let now = CACurrentMediaTime()
+        var consumedAny = false
+
+        for touch in touches {
+            let id = ObjectIdentifier(touch)
+            guard let activeTouch = activeTouches.removeValue(forKey: id) else { continue }
+
+            switch activeTouch.state {
+            case .undecided:
+                guard let side = activeTouch.side else { continue }
+                let endLocation = touch.location(in: node)
+                let duration = now - activeTouch.startTime
+                let movement = distance(from: activeTouch.startLocation, to: endLocation)
+
+                if duration <= 0.24 && movement <= tapMovementTolerance && triggerStroke(.regular, side: side, now: now) {
+                    consumedAny = true
+                }
+
+            case .holdingPoke:
+                consumedAny = true
+
+            case .consumed:
+                consumedAny = true
             }
         }
-        return nil
+
+        return consumedAny
     }
 
-    private func pushButton(at point: CGPoint) -> PushButton? {
-        for node in nodes(at: point) {
-            if let button = node as? PushButton ?? node.parent as? PushButton {
-                return button
-            }
-        }
-        return nil
-    }
+    private func triggerStroke(_ type: StrokeType, side: CanoeSide, now: TimeInterval) -> Bool {
+        let key = "\(side.rawValue)_\(type.rawValue)"
+        guard now >= (strokeReadyTimes[key] ?? 0) else { return false }
 
-    private func trigger(button: StrokeButton, now: TimeInterval) {
-        guard now >= button.nextReadyTime else { return }
-        button.nextReadyTime = now + button.strokeType.cooldown
-        button.run(.sequence([.scale(to: 0.92, duration: 0.04), .scale(to: 1.0, duration: 0.06)]))
-        let generator = UIImpactFeedbackGenerator(style: .light)
+        strokeReadyTimes[key] = now + type.cooldown
+        flashIndicator(for: type, side: side)
+        let generator = UIImpactFeedbackGenerator(style: type == .poke ? .medium : .light)
         generator.impactOccurred()
-        onStroke?(StrokeInput(type: button.strokeType, side: button.side, timestamp: now))
+        onStroke?(StrokeInput(type: type, side: side, timestamp: now))
+        return true
     }
 
-    private func trigger(pushButton: PushButton, now: TimeInterval) {
-        guard now >= pushButton.nextReadyTime else { return }
-        pushButton.nextReadyTime = now + GameConstants.pushCooldown
-        pushButton.run(.sequence([.scale(to: 0.92, duration: 0.04), .scale(to: 1.0, duration: 0.06)]))
-        let generator = UIImpactFeedbackGenerator(style: .medium)
+    private func triggerPush(now: TimeInterval) -> Bool {
+        guard now >= pushReadyTime else { return false }
+
+        pushReadyTime = now + GameConstants.pushCooldown
+        flashPushIndicator()
+        let generator = UIImpactFeedbackGenerator(style: .heavy)
         generator.impactOccurred()
         onPush?()
+        return true
+    }
+
+    private func flashIndicator(for type: StrokeType, side: CanoeSide) {
+        let point = indicatorPoint(for: type, side: side)
+        let color = indicatorColor(for: type)
+        let bubble = makeIndicatorBubble(text: indicatorTitle(for: type), color: color)
+        bubble.position = point
+        addChild(bubble)
+        bubble.run(.sequence([
+            .group([
+                .moveBy(x: 0, y: 22, duration: 0.32),
+                .fadeOut(withDuration: 0.32),
+                .scale(to: 1.08, duration: 0.32)
+            ]),
+            .removeFromParent()
+        ]))
+    }
+
+    private func flashPushIndicator() {
+        let bubble = makeIndicatorBubble(text: "PUSH", color: GamePalette.sunOrange)
+        bubble.position = CGPoint(x: 0, y: canoeScreenPosition.y - 70)
+        addChild(bubble)
+        bubble.run(.sequence([
+            .group([
+                .moveBy(x: 0, y: 28, duration: 0.40),
+                .fadeOut(withDuration: 0.40),
+                .scale(to: 1.12, duration: 0.40)
+            ]),
+            .removeFromParent()
+        ]))
+    }
+
+    private func makeIndicatorBubble(text: String, color: SKColor) -> SKNode {
+        let container = SKNode()
+        let background = SKShapeNode(rectOf: CGSize(width: 86, height: 28), cornerRadius: 8)
+        background.fillColor = color.withAlphaComponent(0.92)
+        background.strokeColor = GamePalette.uiLight
+        background.lineWidth = 3
+        container.addChild(background)
+
+        let label = SKLabelNode(fontNamed: "Menlo-Bold")
+        label.text = text
+        label.fontSize = 14
+        label.fontColor = typeNeedsDarkLabel(text) ? GamePalette.uiDark : GamePalette.uiLight
+        label.verticalAlignmentMode = .center
+        label.position = CGPoint(x: 0, y: -4)
+        label.zPosition = 1
+        container.addChild(label)
+        return container
+    }
+
+    private func typeNeedsDarkLabel(_ text: String) -> Bool {
+        text == "J" || text == "PUSH"
+    }
+
+    private func indicatorPoint(for type: StrokeType, side: CanoeSide) -> CGPoint {
+        let sideX: CGFloat = side == .left ? -86 : 86
+        let baseY = canoeScreenPosition.y
+
+        switch type {
+        case .regular:
+            return CGPoint(x: sideX, y: baseY + 18)
+        case .jStroke:
+            return CGPoint(x: sideX, y: baseY + 56)
+        case .poke:
+            return CGPoint(x: sideX, y: baseY - 18)
+        }
+    }
+
+    private func indicatorTitle(for type: StrokeType) -> String {
+        switch type {
+        case .regular:
+            return "PADDLE"
+        case .jStroke:
+            return "J"
+        case .poke:
+            return "POKE"
+        }
+    }
+
+    private func indicatorColor(for type: StrokeType) -> SKColor {
+        switch type {
+        case .regular:
+            return GamePalette.success
+        case .jStroke:
+            return GamePalette.warning
+        case .poke:
+            return GamePalette.danger
+        }
+    }
+
+    private func gestureSide(for location: CGPoint) -> CanoeSide? {
+        guard gestureBandRect.contains(location) else { return nil }
+        if location.x <= -gestureSideInset { return .left }
+        if location.x >= gestureSideInset { return .right }
+        return nil
+    }
+
+    private func isJStrokeSwipe(translation: CGVector, side: CanoeSide) -> Bool {
+        guard abs(translation.dx) > abs(translation.dy) * 1.2 else { return false }
+        switch side {
+        case .left:
+            return translation.dx >= swipeThreshold
+        case .right:
+            return translation.dx <= -swipeThreshold
+        }
+    }
+
+    private func isPushSwipe(translation: CGVector, startLocation: CGPoint) -> Bool {
+        guard pushStartRect.contains(startLocation) else { return false }
+        return translation.dy >= pushSwipeThreshold && abs(translation.dy) > abs(translation.dx) * 1.3
+    }
+
+    private var gestureBandRect: CGRect {
+        CGRect(
+            x: -sceneSize.width * 0.5,
+            y: canoeScreenPosition.y - gestureBandHeight * 0.5,
+            width: sceneSize.width,
+            height: gestureBandHeight
+        )
+    }
+
+    private var pushStartRect: CGRect {
+        CGRect(
+            x: -72,
+            y: canoeScreenPosition.y - 150,
+            width: 144,
+            height: 116
+        )
+    }
+
+    private func distance(from a: CGPoint, to b: CGPoint) -> CGFloat {
+        hypot(b.x - a.x, b.y - a.y)
     }
 
     private func clearTouches(_ touches: Set<UITouch>) {
         for touch in touches {
-            activePokeTouches.removeValue(forKey: ObjectIdentifier(touch))
-        }
-    }
-}
-
-private extension StrokeType {
-    var buttonTitle: String {
-        switch self {
-        case .regular:
-            return "Paddle"
-        case .jStroke:
-            return "J-Stroke"
-        case .poke:
-            return "Poke"
+            activeTouches.removeValue(forKey: ObjectIdentifier(touch))
         }
     }
 }
