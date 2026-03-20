@@ -189,11 +189,15 @@ final class GameScene: SKScene {
             warningStatus = "TURN APPROACHING"
         }
 
-        if !enteredTurnZone && distanceToBuoy <= GameConstants.buoyTurnZoneRadius + 18 {
+        if !enteredTurnZone && distanceToBuoy <= GameConstants.buoyTurnZoneRadius + GameConstants.buoyTurnEntryPadding {
             enteredTurnZone = true
         }
 
-        if !reachedBuoyGate && enteredTurnZone && state.position.y < previousPosition.y {
+        let fullyPastBuoy = state.position.y <= buoyPosition.y - GameConstants.buoyTurnClearanceDistance
+        let movingTowardStart = state.position.y < previousPosition.y
+        let facingTowardStart = cos(state.heading) <= GameConstants.buoyReturnHeadingThreshold
+
+        if !reachedBuoyGate && enteredTurnZone && fullyPastBuoy && movingTowardStart && facingTowardStart {
             reachedBuoyGate = true
             input.setControlsFlipped(true)
             setPenaltyStatus("TURN COMPLETE")

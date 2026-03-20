@@ -24,6 +24,11 @@ final class CanoePhysics {
         var delayRemaining: CGFloat
     }
 
+    private struct PokeEffect {
+        var torqueFactor: CGFloat
+        var speedMultiplier: CGFloat
+    }
+
     private enum PushState {
         case inactive
         case boost(remaining: TimeInterval)
@@ -36,6 +41,9 @@ final class CanoePhysics {
     private var pushState: PushState = .inactive
     private var baselineStamina: CGFloat = 1.0
     private var exertionPenalty: CGFloat = 0.0
+    private var pushStaminaModifier: CGFloat = 0.0
+    private var pokeChainCount: Int = 0
+    private var lastPokeTimestamp: TimeInterval = -.greatestFiniteMagnitude
 
     init() {
         reset(position: .zero, heading: 0)
@@ -47,6 +55,9 @@ final class CanoePhysics {
         pushState = .inactive
         baselineStamina = 1.0
         exertionPenalty = 0.0
+        pushStaminaModifier = 0.0
+        pokeChainCount = 0
+        lastPokeTimestamp = -.greatestFiniteMagnitude
     }
 
     func setEnvironment(current: CGVector, wind: CGVector) {
@@ -58,11 +69,12 @@ final class CanoePhysics {
     }
 
     func applyStroke(_ input: StrokeInput) {
+        let pokeEffect = resolvePokeEffect(for: input)
         let thrust = input.type.forwardThrust
         state.speed = min(GameConstants.maximumSpeed, state.speed + thrust)
-        state.speed *= input.type.speedMultiplierOnActivation
+        state.speed *= pokeEffect?.speedMultiplier ?? input.type.speedMultiplierOnActivation
 
-        let torque = adjustedTorque(for: input)
+        let torque = adjustedTorque(for: input, pokeTorqueFactor: pokeEffect?.torqueFactor ?? 1.0)
         torqueQueue.append(PendingTorque(
             torque: torque,
             delayRemaining: CGFloat.random(in: input.type.steeringDelayRange)
@@ -146,8 +158,11 @@ final class CanoePhysics {
         updateInstability(dt: dt, speed: effectiveSpeed)
     }
 
-    private func adjustedTorque(for input: StrokeInput) -> CGFloat {
+    private func adjustedTorque(for input: StrokeInput, pokeTorqueFactor: CGFloat) -> CGFloat {
         var torque = input.type.signedTorque(for: input.side) * GameConstants.strokeTorqueScale
+        if input.type == .poke {
+            torque *= pokeTorqueFactor
+        }
         let turningRight = torque > 0
 
         if turningRight {
@@ -158,6 +173,35 @@ final class CanoePhysics {
 
         torque *= max(0.35, 1.0 - state.speed * GameConstants.speedTurnPenalty * 0.1)
         return torque
+    }
+
+    private func resolvePokeEffect(for input: StrokeInput) -> PokeEffect? {
+        guard input.type == .poke else {
+            pokeChainCount = 0
+            return nil
+        }
+
+        if input.timestamp - lastPokeTimestamp <= GameConstants.pokeComboWindow {
+            pokeChainCount = min(GameConstants.pokeComboMaxCount, pokeChainCount + 1)
+        } else {
+            pokeChainCount = 1
+        }
+        lastPokeTimestamp = input.timestamp
+
+        let comboSpan = max(1, GameConstants.pokeComboMaxCount - 1)
+        let progress = CGFloat(max(0, pokeChainCount - 1)) / CGFloat(comboSpan)
+        let torqueFactor = interpolate(
+            from: GameConstants.pokeInitialTorqueFactor,
+            to: GameConstants.pokeMaxTorqueFactor,
+            progress: progress
+        )
+        let speedMultiplier = interpolate(
+            from: GameConstants.pokeInitialSpeedMultiplier,
+            to: GameConstants.pokeMinimumSpeedMultiplier,
+            progress: progress
+        )
+
+        return PokeEffect(torqueFactor: torqueFactor, speedMultiplier: speedMultiplier)
     }
 
     private var currentSpeedMultiplier: CGFloat {
@@ -195,7 +239,7 @@ final class CanoePhysics {
     }
 
     private func refreshCrewStamina() {
-        state.crewStamina = max(0, baselineStamina - exertionPenalty)
+        state.crewStamina = max(0, baselineStamina - exertionPenalty - pushStaminaModifier)
     }
 
     private func targetCruiseSpeed(for stamina: CGFloat) -> CGFloat {
@@ -213,12 +257,21 @@ final class CanoePhysics {
     private func updatePushState(dt: TimeInterval) {
         switch pushState {
         case .inactive:
-            break
+            if pushStaminaModifier != 0 {
+                pushStaminaModifier = 0
+                refreshCrewStamina()
+            }
         case .boost(let remaining):
             let updated = remaining - dt
+            let progress = max(0, min(1, 1 - updated / GameConstants.pushBoostDuration))
+            pushStaminaModifier = GameConstants.staminaPushTemporaryDip * CGFloat(progress)
+            refreshCrewStamina()
             pushState = updated > 0 ? .boost(remaining: updated) : .recovery(remaining: GameConstants.pushRecoveryDuration)
         case .recovery(let remaining):
             let updated = remaining - dt
+            let progress = max(0, min(1, updated / GameConstants.pushRecoveryDuration))
+            pushStaminaModifier = GameConstants.staminaPushTemporaryDip * CGFloat(progress)
+            refreshCrewStamina()
             pushState = updated > 0 ? .recovery(remaining: updated) : .inactive
         }
     }
@@ -227,6 +280,11 @@ final class CanoePhysics {
         let riskyRightTurn = max(0, state.angularVelocity) * max(0, speed - GameConstants.instabilityThreshold)
         let target = min(1, riskyRightTurn * 0.4)
         state.instability += (target - state.instability) * min(1, dt * 8)
+    }
+
+    private func interpolate(from: CGFloat, to: CGFloat, progress: CGFloat) -> CGFloat {
+        let clamped = min(max(progress, 0), 1)
+        return from + (to - from) * clamped
     }
 
     private func windCrossflow() -> CGFloat {

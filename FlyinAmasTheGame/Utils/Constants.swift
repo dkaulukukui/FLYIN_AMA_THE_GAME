@@ -39,6 +39,9 @@ struct GameConstants {
     static let laneWidth: CGFloat = 176.0
     static let laneWarningInset: CGFloat = 22.0
     static let buoyTurnZoneRadius: CGFloat = 64.0
+    static let buoyTurnEntryPadding: CGFloat = 48.0
+    static let buoyTurnClearanceDistance: CGFloat = 102.0
+    static let buoyReturnHeadingThreshold: CGFloat = -0.18
     static let finishLineTolerance: CGFloat = 10.0
     static let lanePenaltySeconds: TimeInterval = 2.0
     static let buoyPenaltySeconds: TimeInterval = 3.0
@@ -60,10 +63,18 @@ struct GameConstants {
     static let staminaPassiveFloor: CGFloat = 0.60
     static let staminaPassiveDrainDuration: TimeInterval = 120.0
     static let staminaPushCost: CGFloat = 0.10
+    static let staminaPushTemporaryDip: CGFloat = 0.20
     static let staminaPokeCostPerSecond: CGFloat = 0.01
     static let staminaJStrokeCost: CGFloat = 0.002
     static let minimumCruiseFactorAtZeroStamina: CGFloat = 0.55
     static let minimumRecoveryFactorAtZeroStamina: CGFloat = 0.20
+
+    static let pokeComboWindow: TimeInterval = 0.42
+    static let pokeComboMaxCount: Int = 5
+    static let pokeInitialTorqueFactor: CGFloat = 0.55
+    static let pokeMaxTorqueFactor: CGFloat = 1.10
+    static let pokeInitialSpeedMultiplier: CGFloat = 0.97
+    static let pokeMinimumSpeedMultiplier: CGFloat = 0.88
 
     static let threeStarTime: TimeInterval = 115.0
     static let twoStarTime: TimeInterval = 145.0
