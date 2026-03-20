@@ -11,15 +11,62 @@ final class ButtonInputProvider: SKNode, InputProvider {
         case consumed
     }
 
+    private enum ControlButtonTarget {
+        case leftPaddle
+        case leftJStroke
+        case leftPoke
+        case rightPaddle
+        case rightJStroke
+        case rightPoke
+        case push
+
+        var strokeType: StrokeType? {
+            switch self {
+            case .leftPaddle, .rightPaddle:
+                return .regular
+            case .leftJStroke, .rightJStroke:
+                return .jStroke
+            case .leftPoke, .rightPoke:
+                return .poke
+            case .push:
+                return nil
+            }
+        }
+
+        var displaySide: CanoeSide? {
+            switch self {
+            case .leftPaddle, .leftJStroke, .leftPoke:
+                return .left
+            case .rightPaddle, .rightJStroke, .rightPoke:
+                return .right
+            case .push:
+                return nil
+            }
+        }
+    }
+
     private struct ActiveTouch {
         var startLocation: CGPoint
         var currentLocation: CGPoint
         var startTime: TimeInterval
         var side: CanoeSide?
+        var buttonTarget: ControlButtonTarget?
         var state: TouchState
     }
 
+    private let buttonControlsRoot = SKNode()
+    private let leftPanel = SKShapeNode(rectOf: CGSize(width: 120, height: 138), cornerRadius: 12)
+    private let rightPanel = SKShapeNode(rectOf: CGSize(width: 120, height: 138), cornerRadius: 12)
+    private let leftPaddleButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let leftJStrokeButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let leftPokeButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let rightPaddleButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let rightJStrokeButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let rightPokeButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 8)
+    private let pushButton = SKShapeNode(rectOf: CGSize(width: 86, height: 36), cornerRadius: 10)
+
     private var enabled = true
+    private var inputMode: ControlInputMode = .gesture
     private var sceneSize: CGSize = .zero
     private var canoeScreenPosition: CGPoint = .zero
     private var activeTouches: [ObjectIdentifier: ActiveTouch] = [:]
@@ -35,10 +82,13 @@ final class ButtonInputProvider: SKNode, InputProvider {
     private let pushSwipeThreshold: CGFloat = 56
     private let holdMovementTolerance: CGFloat = 18
 
+    var isControlsFlipped: Bool { controlsFlipped }
+
     override init() {
         super.init()
         zPosition = 300
         isUserInteractionEnabled = false
+        setupButtonControls()
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -49,6 +99,14 @@ final class ButtonInputProvider: SKNode, InputProvider {
         sceneSize = size
         position = .zero
         canoeScreenPosition = CGPoint(x: 0, y: -size.height / 6.0)
+        layoutButtonControls()
+    }
+
+    func setInputMode(_ mode: ControlInputMode) {
+        guard inputMode != mode else { return }
+        inputMode = mode
+        activeTouches.removeAll()
+        updateInputPresentation()
     }
 
     func setEnabled(_ enabled: Bool) {
@@ -65,9 +123,133 @@ final class ButtonInputProvider: SKNode, InputProvider {
         activeTouches.removeAll()
     }
 
+    func toggleControlsFlipped() {
+        setControlsFlipped(!controlsFlipped)
+    }
+
     func update(currentTime: TimeInterval) {
         guard enabled else { return }
 
+        switch inputMode {
+        case .gesture:
+            updateGestureTouches(currentTime: currentTime)
+        case .buttons:
+            updateButtonTouches(currentTime: currentTime)
+        }
+    }
+
+    func handleTouchesBegan(_ touches: Set<UITouch>, in node: SKNode) {
+        guard enabled else { return }
+
+        let now = CACurrentMediaTime()
+        switch inputMode {
+        case .gesture:
+            for touch in touches {
+                let location = touch.location(in: node)
+                activeTouches[ObjectIdentifier(touch)] = ActiveTouch(
+                    startLocation: location,
+                    currentLocation: location,
+                    startTime: now,
+                    side: gestureSide(for: location),
+                    buttonTarget: nil,
+                    state: .undecided
+                )
+            }
+
+        case .buttons:
+            for touch in touches {
+                let location = touch.location(in: node)
+                guard let target = controlButtonTarget(at: location) else { continue }
+
+                let state: TouchState
+                switch target {
+                case .push:
+                    guard triggerPush(now: now) else { continue }
+                    state = .consumed
+
+                default:
+                    guard let type = target.strokeType, let displaySide = target.displaySide else { continue }
+                    guard triggerStroke(type, displaySide: displaySide, now: now) else { continue }
+                    if type == .poke {
+                        state = .holdingPoke(nextReadyTime: now + StrokeType.poke.cooldown)
+                    } else {
+                        state = .consumed
+                    }
+                }
+
+                activeTouches[ObjectIdentifier(touch)] = ActiveTouch(
+                    startLocation: location,
+                    currentLocation: location,
+                    startTime: now,
+                    side: target.displaySide,
+                    buttonTarget: target,
+                    state: state
+                )
+            }
+        }
+    }
+
+    func handleTouchesMoved(_ touches: Set<UITouch>, in node: SKNode) {
+        guard enabled else { return }
+
+        let now = CACurrentMediaTime()
+        for touch in touches {
+            let id = ObjectIdentifier(touch)
+            guard var activeTouch = activeTouches[id] else { continue }
+
+            activeTouch.currentLocation = touch.location(in: node)
+
+            switch inputMode {
+            case .gesture:
+                switch activeTouch.state {
+                case .undecided:
+                    let translation = CGVector(
+                        dx: activeTouch.currentLocation.x - activeTouch.startLocation.x,
+                        dy: activeTouch.currentLocation.y - activeTouch.startLocation.y
+                    )
+
+                    if isPushSwipe(translation: translation, startLocation: activeTouch.startLocation) {
+                        if triggerPush(now: now) {
+                            activeTouch.state = .consumed
+                        }
+                    } else if let displaySide = activeTouch.side, isJStrokeSwipe(translation: translation, side: displaySide) {
+                        if triggerStroke(.jStroke, displaySide: displaySide, now: now) {
+                            activeTouch.state = .consumed
+                        }
+                    }
+
+                case .holdingPoke, .consumed:
+                    break
+                }
+
+            case .buttons:
+                break
+            }
+
+            activeTouches[id] = activeTouch
+        }
+    }
+
+    func handleTouchesCancelled(_ touches: Set<UITouch>) {
+        clearTouches(touches)
+    }
+
+    @discardableResult
+    func handleTouchesEnded(_ touches: Set<UITouch>, in node: SKNode) -> Bool {
+        guard enabled else {
+            clearTouches(touches)
+            return false
+        }
+
+        switch inputMode {
+        case .gesture:
+            return handleGestureTouchesEnded(touches, in: node)
+        case .buttons:
+            return handleButtonTouchesEnded(touches)
+        }
+    }
+
+    private func updateGestureTouches(currentTime: TimeInterval) {
         for id in activeTouches.keys.sorted(by: { "\($0)" < "\($1)" }) {
             guard var touch = activeTouches[id] else { continue }
 
@@ -99,71 +281,31 @@ final class ButtonInputProvider: SKNode, InputProvider {
         }
     }
 
-    func handleTouchesBegan(_ touches: Set<UITouch>, in node: SKNode) {
-        guard enabled else { return }
+    private func updateButtonTouches(currentTime: TimeInterval) {
+        for id in activeTouches.keys.sorted(by: { "\($0)" < "\($1)" }) {
+            guard var touch = activeTouches[id] else { continue }
 
-        let now = CACurrentMediaTime()
-        for touch in touches {
-            let location = touch.location(in: node)
-            activeTouches[ObjectIdentifier(touch)] = ActiveTouch(
-                startLocation: location,
-                currentLocation: location,
-                startTime: now,
-                side: gestureSide(for: location),
-                state: .undecided
-            )
-        }
-    }
-
-    func handleTouchesMoved(_ touches: Set<UITouch>, in node: SKNode) {
-        guard enabled else { return }
-
-        let now = CACurrentMediaTime()
-        for touch in touches {
-            let id = ObjectIdentifier(touch)
-            guard var activeTouch = activeTouches[id] else { continue }
-
-            activeTouch.currentLocation = touch.location(in: node)
-
-            switch activeTouch.state {
-            case .undecided:
-                let translation = CGVector(
-                    dx: activeTouch.currentLocation.x - activeTouch.startLocation.x,
-                    dy: activeTouch.currentLocation.y - activeTouch.startLocation.y
-                )
-
-                if isPushSwipe(translation: translation, startLocation: activeTouch.startLocation) {
-                    if triggerPush(now: now) {
-                        activeTouch.state = .consumed
-                    }
-                } else if let displaySide = activeTouch.side, isJStrokeSwipe(translation: translation, side: displaySide) {
-                    if triggerStroke(.jStroke, displaySide: displaySide, now: now) {
-                        activeTouch.state = .consumed
-                    }
+            switch touch.state {
+            case .holdingPoke(let nextReadyTime):
+                guard let target = touch.buttonTarget,
+                      let displaySide = target.displaySide,
+                      target.strokeType == .poke else { continue }
+                guard controlButtonContains(touch.currentLocation, target: target) else {
+                    activeTouches.removeValue(forKey: id)
+                    continue
                 }
+                guard currentTime >= nextReadyTime else { continue }
+                guard triggerStroke(.poke, displaySide: displaySide, now: currentTime) else { continue }
+                touch.state = .holdingPoke(nextReadyTime: currentTime + StrokeType.poke.cooldown)
+                activeTouches[id] = touch
 
-            case .holdingPoke:
-                activeTouch.currentLocation = touch.location(in: node)
-
-            case .consumed:
+            case .undecided, .consumed:
                 break
             }
-
-            activeTouches[id] = activeTouch
         }
     }
 
-    func handleTouchesCancelled(_ touches: Set<UITouch>) {
-        clearTouches(touches)
-    }
-
-    @discardableResult
-    func handleTouchesEnded(_ touches: Set<UITouch>, in node: SKNode) -> Bool {
-        guard enabled else {
-            clearTouches(touches)
-            return false
-        }
-
+    private func handleGestureTouchesEnded(_ touches: Set<UITouch>, in node: SKNode) -> Bool {
         let now = CACurrentMediaTime()
         var consumedAny = false
 
@@ -185,10 +327,20 @@ final class ButtonInputProvider: SKNode, InputProvider {
                     consumedAny = true
                 }
 
-            case .holdingPoke:
+            case .holdingPoke, .consumed:
                 consumedAny = true
+            }
+        }
 
-            case .consumed:
+        return consumedAny
+    }
+
+    private func handleButtonTouchesEnded(_ touches: Set<UITouch>) -> Bool {
+        var consumedAny = false
+
+        for touch in touches {
+            let id = ObjectIdentifier(touch)
+            if activeTouches.removeValue(forKey: id) != nil {
                 consumedAny = true
             }
         }
@@ -306,6 +458,104 @@ final class ButtonInputProvider: SKNode, InputProvider {
             return GamePalette.warning
         case .poke:
             return GamePalette.danger
+        }
+    }
+
+    private func setupButtonControls() {
+        addChild(buttonControlsRoot)
+
+        configurePanel(leftPanel)
+        configurePanel(rightPanel)
+        buttonControlsRoot.addChild(leftPanel)
+        buttonControlsRoot.addChild(rightPanel)
+
+        configureStrokeButton(leftPaddleButton, title: "PADDLE", fillColor: GamePalette.success)
+        configureStrokeButton(leftJStrokeButton, title: "J-STROKE", fillColor: GamePalette.warning)
+        configureStrokeButton(leftPokeButton, title: "POKE", fillColor: GamePalette.danger)
+        configureStrokeButton(rightPaddleButton, title: "PADDLE", fillColor: GamePalette.success)
+        configureStrokeButton(rightJStrokeButton, title: "J-STROKE", fillColor: GamePalette.warning)
+        configureStrokeButton(rightPokeButton, title: "POKE", fillColor: GamePalette.danger)
+        configureStrokeButton(pushButton, title: "PUSH", fillColor: GamePalette.sunOrange)
+
+        leftPanel.addChild(leftPaddleButton)
+        leftPanel.addChild(leftJStrokeButton)
+        leftPanel.addChild(leftPokeButton)
+        rightPanel.addChild(rightPaddleButton)
+        rightPanel.addChild(rightJStrokeButton)
+        rightPanel.addChild(rightPokeButton)
+        buttonControlsRoot.addChild(pushButton)
+
+        leftPaddleButton.position = CGPoint(x: 0, y: 34)
+        leftJStrokeButton.position = CGPoint(x: 0, y: 0)
+        leftPokeButton.position = CGPoint(x: 0, y: -34)
+        rightPaddleButton.position = CGPoint(x: 0, y: 34)
+        rightJStrokeButton.position = CGPoint(x: 0, y: 0)
+        rightPokeButton.position = CGPoint(x: 0, y: -34)
+
+        updateInputPresentation()
+    }
+
+    private func configurePanel(_ panel: SKShapeNode) {
+        panel.fillColor = GamePalette.uiDark.withAlphaComponent(0.76)
+        panel.strokeColor = GamePalette.uiLight
+        panel.lineWidth = 3
+    }
+
+    private func configureStrokeButton(_ button: SKShapeNode, title: String, fillColor: SKColor) {
+        button.fillColor = fillColor.withAlphaComponent(0.93)
+        button.strokeColor = GamePalette.uiLight
+        button.lineWidth = 2.5
+
+        let label = SKLabelNode(fontNamed: "Menlo-Bold")
+        label.text = title
+        label.fontSize = title == "J-STROKE" ? 14 : 15
+        label.fontColor = typeNeedsDarkLabel(title) ? GamePalette.uiDark : GamePalette.uiLight
+        label.verticalAlignmentMode = .center
+        label.position = CGPoint(x: 0, y: -4)
+        label.zPosition = 1
+        button.addChild(label)
+    }
+
+    private func layoutButtonControls() {
+        let bankCenterY = -sceneSize.height * 0.5 + 202
+        let panelInset: CGFloat = 82
+
+        leftPanel.position = CGPoint(x: -sceneSize.width * 0.5 + panelInset, y: bankCenterY)
+        rightPanel.position = CGPoint(x: sceneSize.width * 0.5 - panelInset, y: bankCenterY)
+        pushButton.position = CGPoint(x: 0, y: bankCenterY - 51)
+    }
+
+    private func updateInputPresentation() {
+        buttonControlsRoot.isHidden = inputMode != .buttons
+    }
+
+    private func controlButtonTarget(at location: CGPoint) -> ControlButtonTarget? {
+        if leftPaddleButton.contains(convert(location, to: leftPaddleButton.parent!)) { return .leftPaddle }
+        if leftJStrokeButton.contains(convert(location, to: leftJStrokeButton.parent!)) { return .leftJStroke }
+        if leftPokeButton.contains(convert(location, to: leftPokeButton.parent!)) { return .leftPoke }
+        if rightPaddleButton.contains(convert(location, to: rightPaddleButton.parent!)) { return .rightPaddle }
+        if rightJStrokeButton.contains(convert(location, to: rightJStrokeButton.parent!)) { return .rightJStroke }
+        if rightPokeButton.contains(convert(location, to: rightPokeButton.parent!)) { return .rightPoke }
+        if pushButton.contains(convert(location, to: pushButton.parent!)) { return .push }
+        return nil
+    }
+
+    private func controlButtonContains(_ location: CGPoint, target: ControlButtonTarget) -> Bool {
+        switch target {
+        case .leftPaddle:
+            return leftPaddleButton.contains(convert(location, to: leftPaddleButton.parent!))
+        case .leftJStroke:
+            return leftJStrokeButton.contains(convert(location, to: leftJStrokeButton.parent!))
+        case .leftPoke:
+            return leftPokeButton.contains(convert(location, to: leftPokeButton.parent!))
+        case .rightPaddle:
+            return rightPaddleButton.contains(convert(location, to: rightPaddleButton.parent!))
+        case .rightJStroke:
+            return rightJStrokeButton.contains(convert(location, to: rightJStrokeButton.parent!))
+        case .rightPoke:
+            return rightPokeButton.contains(convert(location, to: rightPokeButton.parent!))
+        case .push:
+            return pushButton.contains(convert(location, to: pushButton.parent!))
         }
     }
 

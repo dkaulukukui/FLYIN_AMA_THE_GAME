@@ -2,6 +2,7 @@ import SpriteKit
 
 final class GameScene: SKScene {
     private let level: LevelData
+    private var settings: GameSettings
     private let physicsModel = CanoePhysics()
     private let canoe = CanoeSprite()
     private let hud = HUD()
@@ -12,15 +13,32 @@ final class GameScene: SKScene {
     private let cameraNode = SKCameraNode()
     private let pauseOverlay = SKNode()
     private let overlayDimmer = SKSpriteNode(color: .black, size: .zero)
-    private let pausePanel = SKShapeNode(rectOf: CGSize(width: 220, height: 276), cornerRadius: 14)
+    private let pausePanel = SKShapeNode(rectOf: CGSize(width: 220, height: 332), cornerRadius: 14)
     private let resumeButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
     private let resumeLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let restartButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
     private let restartLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let skipButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
     private let skipLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let settingsButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
+    private let settingsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let quitButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
     private let quitLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let pauseSettingsPanel = SKShapeNode(rectOf: CGSize(width: 268, height: 258), cornerRadius: 14)
+    private let pauseSettingsDoneButton = SKShapeNode(rectOf: CGSize(width: 126, height: 36), cornerRadius: 10)
+    private let pauseSettingsDoneLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let orientationFixedButton = SKShapeNode(rectOf: CGSize(width: 74, height: 34), cornerRadius: 10)
+    private let orientationFixedLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let orientationAutoButton = SKShapeNode(rectOf: CGSize(width: 74, height: 34), cornerRadius: 10)
+    private let orientationAutoLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let orientationAdjustableButton = SKShapeNode(rectOf: CGSize(width: 110, height: 34), cornerRadius: 10)
+    private let orientationAdjustableLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let inputGestureButton = SKShapeNode(rectOf: CGSize(width: 96, height: 34), cornerRadius: 10)
+    private let inputGestureLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let inputButtonsButton = SKShapeNode(rectOf: CGSize(width: 96, height: 34), cornerRadius: 10)
+    private let inputButtonsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let flipControlsButton = SKShapeNode(rectOf: CGSize(width: 168, height: 36), cornerRadius: 10)
+    private let flipControlsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
 
     private var lastUpdateTime: TimeInterval = 0
     private var accumulator: CGFloat = 0
@@ -43,9 +61,12 @@ final class GameScene: SKScene {
     private var pendingResultsPresentation = false
     private var environmentTime: TimeInterval = 0
     private var currentWind: CGVector = .zero
+    private var manualFlipAvailable = false
+    private var pauseSettingsVisible = false
 
     init(size: CGSize, level: LevelData) {
         self.level = level
+        self.settings = GameSettingsStore.load()
         super.init(size: size)
     }
 
@@ -68,12 +89,14 @@ final class GameScene: SKScene {
         addChild(cameraNode)
         cameraNode.addChild(hud)
         cameraNode.addChild(input)
+        cameraNode.addChild(flipControlsButton)
         cameraNode.addChild(pauseOverlay)
 
         hud.layout(in: size)
         input.layout(in: size)
-        input.setControlsFlipped(false)
+        setupManualFlipButton()
         setupPauseUI()
+        applySettingsToCurrentRace(resetManualFlip: true)
         input.setEnabled(false)
         input.onStroke = { [weak self] stroke in
             guard let self else { return }
@@ -199,7 +222,7 @@ final class GameScene: SKScene {
 
         if !reachedBuoyGate && enteredTurnZone && fullyPastBuoy && movingTowardStart && facingTowardStart {
             reachedBuoyGate = true
-            input.setControlsFlipped(true)
+            applySettingsToCurrentRace(resetManualFlip: false)
             setPenaltyStatus("TURN COMPLETE")
         }
 
@@ -339,7 +362,7 @@ final class GameScene: SKScene {
         pauseTitle.text = "PAUSED"
         pauseTitle.fontSize = 24
         pauseTitle.fontColor = GamePalette.warning
-        pauseTitle.position = CGPoint(x: 0, y: 76)
+        pauseTitle.position = CGPoint(x: 0, y: 106)
         pauseTitle.zPosition = 2
         pausePanel.addChild(pauseTitle)
 
@@ -388,10 +411,25 @@ final class GameScene: SKScene {
         skipLabel.zPosition = 3
         skipButton.addChild(skipLabel)
 
+        settingsButton.fillColor = GamePalette.surfPurple.withAlphaComponent(0.92)
+        settingsButton.strokeColor = GamePalette.uiLight
+        settingsButton.lineWidth = 3
+        settingsButton.position = CGPoint(x: 0, y: -100)
+        settingsButton.name = "settings_button"
+        settingsButton.zPosition = 2
+
+        settingsLabel.text = "SETTINGS"
+        settingsLabel.fontSize = 17
+        settingsLabel.fontColor = GamePalette.uiLight
+        settingsLabel.verticalAlignmentMode = .center
+        settingsLabel.position = CGPoint(x: 0, y: -5)
+        settingsLabel.zPosition = 3
+        settingsButton.addChild(settingsLabel)
+
         quitButton.fillColor = GamePalette.uiDark.withAlphaComponent(0.95)
         quitButton.strokeColor = GamePalette.uiLight
         quitButton.lineWidth = 3
-        quitButton.position = CGPoint(x: 0, y: -100)
+        quitButton.position = CGPoint(x: 0, y: -148)
         quitButton.name = "quit_button"
         quitButton.zPosition = 2
 
@@ -403,6 +441,7 @@ final class GameScene: SKScene {
         quitLabel.zPosition = 3
         quitButton.addChild(quitLabel)
 
+        setupPauseSettingsUI()
         pauseOverlay.zPosition = 500
         pauseOverlay.isHidden = true
         pauseOverlay.addChild(overlayDimmer)
@@ -410,15 +449,178 @@ final class GameScene: SKScene {
         pauseOverlay.addChild(resumeButton)
         pauseOverlay.addChild(restartButton)
         pauseOverlay.addChild(skipButton)
+        pauseOverlay.addChild(settingsButton)
         pauseOverlay.addChild(quitButton)
+        pauseOverlay.addChild(pauseSettingsPanel)
+    }
+
+    private func setupPauseSettingsUI() {
+        pauseSettingsPanel.fillColor = GamePalette.uiDark.withAlphaComponent(0.96)
+        pauseSettingsPanel.strokeColor = GamePalette.uiLight
+        pauseSettingsPanel.lineWidth = 4
+        pauseSettingsPanel.zPosition = 8
+        pauseSettingsPanel.isHidden = true
+
+        let title = SKLabelNode(fontNamed: "Menlo-Bold")
+        title.text = "SETTINGS"
+        title.fontSize = 23
+        title.fontColor = GamePalette.warning
+        title.position = CGPoint(x: 0, y: 92)
+        pauseSettingsPanel.addChild(title)
+
+        let orientationTitle = SKLabelNode(fontNamed: "Menlo-Bold")
+        orientationTitle.text = "ORIENTATION"
+        orientationTitle.fontSize = 17
+        orientationTitle.fontColor = GamePalette.uiLight
+        orientationTitle.position = CGPoint(x: 0, y: 50)
+        pauseSettingsPanel.addChild(orientationTitle)
+
+        configurePauseSettingsOption(orientationFixedButton, label: orientationFixedLabel, text: "FIXED", darkText: false)
+        configurePauseSettingsOption(orientationAutoButton, label: orientationAutoLabel, text: "AUTO", darkText: false)
+        configurePauseSettingsOption(orientationAdjustableButton, label: orientationAdjustableLabel, text: "ADJUST", darkText: false)
+        orientationFixedButton.position = CGPoint(x: -74, y: 14)
+        orientationAutoButton.position = CGPoint(x: 8, y: 14)
+        orientationAdjustableButton.position = CGPoint(x: 88, y: 14)
+        orientationFixedButton.name = "pause_orientation_fixed"
+        orientationAutoButton.name = "pause_orientation_auto"
+        orientationAdjustableButton.name = "pause_orientation_adjustable"
+        pauseSettingsPanel.addChild(orientationFixedButton)
+        pauseSettingsPanel.addChild(orientationAutoButton)
+        pauseSettingsPanel.addChild(orientationAdjustableButton)
+
+        let inputTitle = SKLabelNode(fontNamed: "Menlo-Bold")
+        inputTitle.text = "INPUT"
+        inputTitle.fontSize = 17
+        inputTitle.fontColor = GamePalette.uiLight
+        inputTitle.position = CGPoint(x: 0, y: -34)
+        pauseSettingsPanel.addChild(inputTitle)
+
+        configurePauseSettingsOption(inputGestureButton, label: inputGestureLabel, text: "GESTURES", darkText: false)
+        configurePauseSettingsOption(inputButtonsButton, label: inputButtonsLabel, text: "BUTTONS", darkText: false)
+        inputGestureButton.position = CGPoint(x: -52, y: -68)
+        inputButtonsButton.position = CGPoint(x: 56, y: -68)
+        inputGestureButton.name = "pause_input_gesture"
+        inputButtonsButton.name = "pause_input_buttons"
+        pauseSettingsPanel.addChild(inputGestureButton)
+        pauseSettingsPanel.addChild(inputButtonsButton)
+
+        pauseSettingsDoneButton.fillColor = GamePalette.success.withAlphaComponent(0.92)
+        pauseSettingsDoneButton.strokeColor = GamePalette.uiLight
+        pauseSettingsDoneButton.lineWidth = 3
+        pauseSettingsDoneButton.position = CGPoint(x: 0, y: -106)
+        pauseSettingsDoneButton.name = "pause_settings_done_button"
+        pauseSettingsPanel.addChild(pauseSettingsDoneButton)
+
+        pauseSettingsDoneLabel.text = "DONE"
+        pauseSettingsDoneLabel.fontSize = 16
+        pauseSettingsDoneLabel.fontColor = GamePalette.uiDark
+        pauseSettingsDoneLabel.verticalAlignmentMode = .center
+        pauseSettingsDoneLabel.position = CGPoint(x: 0, y: -5)
+        pauseSettingsDoneLabel.zPosition = 1
+        pauseSettingsDoneButton.addChild(pauseSettingsDoneLabel)
+
+        updatePauseSettingsUI()
+    }
+
+    private func configurePauseSettingsOption(_ button: SKShapeNode, label: SKLabelNode, text: String, darkText: Bool) {
+        button.strokeColor = GamePalette.uiLight
+        button.lineWidth = 3
+
+        label.text = text
+        label.fontSize = 14
+        label.fontColor = darkText ? GamePalette.uiDark : GamePalette.uiLight
+        label.verticalAlignmentMode = .center
+        label.position = CGPoint(x: 0, y: -4)
+        label.zPosition = 1
+        button.addChild(label)
+    }
+
+    private func updatePauseSettingsUI() {
+        let showingBaseButtons = !pauseSettingsVisible
+        resumeButton.isHidden = !showingBaseButtons
+        restartButton.isHidden = !showingBaseButtons
+        skipButton.isHidden = !showingBaseButtons
+        settingsButton.isHidden = !showingBaseButtons
+        quitButton.isHidden = !showingBaseButtons
+        pauseSettingsPanel.isHidden = !pauseSettingsVisible
+
+        stylePauseSettingsOption(orientationFixedButton, label: orientationFixedLabel, selected: settings.orientationMode == .fixed, selectedFill: GamePalette.surfPink)
+        stylePauseSettingsOption(orientationAutoButton, label: orientationAutoLabel, selected: settings.orientationMode == .auto, selectedFill: GamePalette.surfPink)
+        stylePauseSettingsOption(orientationAdjustableButton, label: orientationAdjustableLabel, selected: settings.orientationMode == .adjustable, selectedFill: GamePalette.surfPink)
+        stylePauseSettingsOption(inputGestureButton, label: inputGestureLabel, selected: settings.inputMode == .gesture, selectedFill: GamePalette.success)
+        stylePauseSettingsOption(inputButtonsButton, label: inputButtonsLabel, selected: settings.inputMode == .buttons, selectedFill: GamePalette.success)
+    }
+
+    private func stylePauseSettingsOption(_ button: SKShapeNode, label: SKLabelNode, selected: Bool, selectedFill: SKColor) {
+        button.fillColor = (selected ? selectedFill : GamePalette.uiDark).withAlphaComponent(0.92)
+        label.fontColor = selected ? GamePalette.uiDark : GamePalette.uiLight
+    }
+
+    private func setupManualFlipButton() {
+        flipControlsButton.fillColor = GamePalette.surfPurple.withAlphaComponent(0.92)
+        flipControlsButton.strokeColor = GamePalette.uiLight
+        flipControlsButton.lineWidth = 3
+        flipControlsButton.position = CGPoint(x: 0, y: -size.height * 0.5 + 34)
+        flipControlsButton.name = "flip_controls_button"
+        flipControlsButton.zPosition = 320
+
+        flipControlsLabel.fontSize = 16
+        flipControlsLabel.fontColor = GamePalette.uiLight
+        flipControlsLabel.verticalAlignmentMode = .center
+        flipControlsLabel.position = CGPoint(x: 0, y: -5)
+        flipControlsLabel.zPosition = 1
+
+        if flipControlsLabel.parent == nil {
+            flipControlsButton.addChild(flipControlsLabel)
+        }
+
+        updateManualFlipButton()
+    }
+
+    private func updateManualFlipButton() {
+        let shouldShow = settings.orientationMode == .adjustable
+        flipControlsButton.isHidden = !shouldShow
+        flipControlsButton.alpha = manualFlipAvailable ? 1.0 : 0.45
+        flipControlsLabel.text = manualFlipAvailable
+            ? (input.isControlsFlipped ? "LEFT - RIGHT" : "RIGHT - LEFT")
+            : "LEFT - RIGHT"
     }
 
     private func togglePause() {
         guard !raceFinished else { return }
 
         gameplayPaused.toggle()
+        if !gameplayPaused {
+            pauseSettingsVisible = false
+        }
         pauseOverlay.isHidden = !gameplayPaused
+        updatePauseSettingsUI()
         input.setEnabled(raceStarted && !gameplayPaused)
+    }
+
+    private func applySettingsToCurrentRace(resetManualFlip: Bool) {
+        input.setInputMode(settings.inputMode)
+
+        switch settings.orientationMode {
+        case .fixed:
+            manualFlipAvailable = false
+            input.setControlsFlipped(false)
+        case .auto:
+            manualFlipAvailable = false
+            input.setControlsFlipped(reachedBuoyGate)
+        case .adjustable:
+            manualFlipAvailable = reachedBuoyGate
+            if resetManualFlip || !reachedBuoyGate {
+                input.setControlsFlipped(false)
+            }
+        }
+
+        updateManualFlipButton()
+        updatePauseSettingsUI()
+    }
+
+    private func saveSettings() {
+        GameSettingsStore.save(settings)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -440,6 +642,51 @@ final class GameScene: SKScene {
         let location = touch.location(in: cameraNode)
         let tappedNodes = cameraNode.nodes(at: location)
 
+        if gameplayPaused && pauseSettingsVisible {
+            if tappedNodes.contains(where: { $0.name == "pause_settings_done_button" || $0.parent?.name == "pause_settings_done_button" }) {
+                pauseSettingsVisible = false
+                updatePauseSettingsUI()
+                return
+            }
+
+            if tappedNodes.contains(where: { $0.name == "pause_orientation_fixed" || $0.parent?.name == "pause_orientation_fixed" }) {
+                settings.orientationMode = .fixed
+                saveSettings()
+                applySettingsToCurrentRace(resetManualFlip: false)
+                return
+            }
+
+            if tappedNodes.contains(where: { $0.name == "pause_orientation_auto" || $0.parent?.name == "pause_orientation_auto" }) {
+                settings.orientationMode = .auto
+                saveSettings()
+                applySettingsToCurrentRace(resetManualFlip: false)
+                return
+            }
+
+            if tappedNodes.contains(where: { $0.name == "pause_orientation_adjustable" || $0.parent?.name == "pause_orientation_adjustable" }) {
+                settings.orientationMode = .adjustable
+                saveSettings()
+                applySettingsToCurrentRace(resetManualFlip: false)
+                return
+            }
+
+            if tappedNodes.contains(where: { $0.name == "pause_input_gesture" || $0.parent?.name == "pause_input_gesture" }) {
+                settings.inputMode = .gesture
+                saveSettings()
+                applySettingsToCurrentRace(resetManualFlip: false)
+                return
+            }
+
+            if tappedNodes.contains(where: { $0.name == "pause_input_buttons" || $0.parent?.name == "pause_input_buttons" }) {
+                settings.inputMode = .buttons
+                saveSettings()
+                applySettingsToCurrentRace(resetManualFlip: false)
+                return
+            }
+
+            return
+        }
+
         if gameplayPaused && tappedNodes.contains(where: { $0.name == "resume_button" || $0.parent?.name == "resume_button" }) {
             togglePause()
             return
@@ -455,10 +702,24 @@ final class GameScene: SKScene {
             return
         }
 
+        if gameplayPaused && tappedNodes.contains(where: { $0.name == "settings_button" || $0.parent?.name == "settings_button" }) {
+            pauseSettingsVisible = true
+            updatePauseSettingsUI()
+            return
+        }
+
         if gameplayPaused && tappedNodes.contains(where: { $0.name == "quit_button" || $0.parent?.name == "quit_button" }) {
             let scene = MenuScene(size: size)
             scene.scaleMode = .aspectFill
             view?.presentScene(scene, transition: .fade(withDuration: 0.35))
+            return
+        }
+
+        if !gameplayPaused && tappedNodes.contains(where: { $0.name == "flip_controls_button" || $0.parent?.name == "flip_controls_button" }) {
+            guard settings.orientationMode == .adjustable else { return }
+            guard manualFlipAvailable else { return }
+            input.toggleControlsFlipped()
+            updateManualFlipButton()
             return
         }
 

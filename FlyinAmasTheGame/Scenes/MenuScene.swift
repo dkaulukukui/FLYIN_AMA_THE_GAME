@@ -4,6 +4,7 @@ final class MenuScene: SKScene {
     private let startButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
     private let tutorialButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
     private let highScoresButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
+    private let settingsButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
 
     override func didMove(to view: SKView) {
         backgroundColor = GamePalette.oceanA
@@ -34,19 +35,24 @@ final class MenuScene: SKScene {
         addChild(subtitle)
 
         configureButton(startButton, title: "START REGATTA", fillColor: GamePalette.surfPink)
-        startButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.39)
+        startButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.43)
         startButton.name = "start_button"
         addChild(startButton)
 
         configureButton(tutorialButton, title: "TUTORIAL", fillColor: GamePalette.warning)
-        tutorialButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.31)
+        tutorialButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.35)
         tutorialButton.name = "tutorial_button"
         addChild(tutorialButton)
 
         configureButton(highScoresButton, title: "HIGH SCORES", fillColor: GamePalette.sunOrange)
-        highScoresButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.23)
+        highScoresButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.27)
         highScoresButton.name = "high_scores_button"
         addChild(highScoresButton)
+
+        configureButton(settingsButton, title: "SETTINGS", fillColor: GamePalette.success)
+        settingsButton.position = CGPoint(x: size.width * 0.5, y: size.height * 0.19)
+        settingsButton.name = "settings_button"
+        addChild(settingsButton)
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -59,6 +65,8 @@ final class MenuScene: SKScene {
             scene = TutorialScene(size: size)
         } else if tappedNodes.contains(where: { $0.name == "high_scores_button" || $0.parent?.name == "high_scores_button" }) {
             scene = HighScoreScene(size: size)
+        } else if tappedNodes.contains(where: { $0.name == "settings_button" || $0.parent?.name == "settings_button" }) {
+            scene = SettingsScene(size: size)
         } else if tappedNodes.contains(where: { $0.name == "start_button" || $0.parent?.name == "start_button" }) {
             scene = GameScene(size: size, level: LevelCatalog.firstLevel)
         } else {
@@ -77,7 +85,7 @@ final class MenuScene: SKScene {
         let label = SKLabelNode(fontNamed: "Menlo-Bold")
         label.text = title
         label.fontSize = 18
-        label.fontColor = title == "TUTORIAL" || title == "HIGH SCORES" ? GamePalette.uiDark : GamePalette.uiLight
+        label.fontColor = title == "TUTORIAL" || title == "HIGH SCORES" || title == "SETTINGS" ? GamePalette.uiDark : GamePalette.uiLight
         label.verticalAlignmentMode = .center
         label.position = CGPoint(x: 0, y: -5)
         label.zPosition = 1
