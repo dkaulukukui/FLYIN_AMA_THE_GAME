@@ -1,3 +1,4 @@
+import GameplayKit
 import SpriteKit
 
 final class GameScene: SKScene {
@@ -39,12 +40,11 @@ final class GameScene: SKScene {
     private let inputButtonsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let flipControlsButton = SKShapeNode(rectOf: CGSize(width: 168, height: 36), cornerRadius: 10)
     private let flipControlsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private var raceStateMachine: GKStateMachine!
 
     private var lastUpdateTime: TimeInterval = 0
+    private var currentFrameTime: TimeInterval = 0
     private var accumulator: CGFloat = 0
-    private var raceStarted = false
-    private var raceFinished = false
-    private var gameplayPaused = false
     private var raceTime: TimeInterval = 0
     private var countdown: Int = 3
     private var countdownElapsed: TimeInterval = 0
@@ -58,11 +58,25 @@ final class GameScene: SKScene {
     private var isOutsideLane = false
     private var lastBuoyPenaltyTime: TimeInterval = -.greatestFiniteMagnitude
     private var finishSummary: String?
-    private var pendingResultsPresentation = false
+    private var resultsPresentationQueued = false
     private var environmentTime: TimeInterval = 0
     private var currentWind: CGVector = .zero
     private var manualFlipAvailable = false
     private var pauseSettingsVisible = false
+    private var pausedStateResumeType: AnyClass = CountdownState.self
+
+    private var raceStarted: Bool {
+        guard raceStateMachine != nil else { return false }
+        return !(raceStateMachine.currentState is CountdownState)
+    }
+
+    private var raceFinished: Bool {
+        raceStateMachine?.currentState is FinishedState
+    }
+
+    private var gameplayPaused: Bool {
+        raceStateMachine?.currentState is PausedState
+    }
 
     init(size: CGSize, level: LevelData) {
         self.level = level
@@ -92,6 +106,7 @@ final class GameScene: SKScene {
         cameraNode.addChild(flipControlsButton)
         cameraNode.addChild(pauseOverlay)
 
+        configureRaceStateMachine()
         hud.layout(in: size)
         input.layout(in: size)
         setupManualFlipButton()
@@ -119,6 +134,7 @@ final class GameScene: SKScene {
         enteredTurnZone = false
         reachedBuoyGate = false
         canoe.sync(with: physicsModel.state)
+        raceStateMachine.enter(CountdownState.self)
         updateHUD()
     }
 
@@ -135,57 +151,15 @@ final class GameScene: SKScene {
     override func update(_ currentTime: TimeInterval) {
         let dt = lastUpdateTime == 0 ? 1.0 / 60.0 : min(1.0 / 30.0, currentTime - lastUpdateTime)
         lastUpdateTime = currentTime
-        accumulator += dt
+        currentFrameTime = currentTime
+        raceStateMachine.update(deltaTime: dt)
 
-        if !gameplayPaused {
-            environmentTime += dt
-            currentWind = level.windVector(at: environmentTime)
-            handleCountdown(dt: dt)
-            input.update(currentTime: currentTime)
-        }
-
-        while accumulator >= GameConstants.fixedDeltaTime {
-            if gameplayPaused {
-                accumulator -= GameConstants.fixedDeltaTime
-                continue
-            }
-
-            if raceStarted && !raceFinished {
-                let previousPosition = physicsModel.state.position
-                raceTime += TimeInterval(GameConstants.fixedDeltaTime)
-                physicsModel.setEnvironment(current: level.waterCurrent, wind: currentWind)
-                physicsModel.update(dt: GameConstants.fixedDeltaTime)
-                physicsModel.constrainHorizontalPosition(to: horizontalPlayLimit)
-                furthestCourseY = max(furthestCourseY, physicsModel.state.position.y)
-                evaluateCourse(previousPosition: previousPosition)
-            }
-            updatePenaltyStatus(dt: TimeInterval(GameConstants.fixedDeltaTime))
-            accumulator -= GameConstants.fixedDeltaTime
-        }
-
-        if pendingResultsPresentation {
+        if resultsPresentationQueued {
             presentResultsScene()
             return
         }
 
         syncScene(currentTime: currentTime)
-    }
-
-    private func handleCountdown(dt: TimeInterval) {
-        guard !raceStarted else { return }
-        countdownElapsed += dt
-        warningStatus = nil
-
-        if countdownElapsed >= 1.0 {
-            AudioManager.shared.playStartBeep()
-            countdownElapsed = 0
-            countdown -= 1
-            if countdown < 0 {
-                raceStarted = true
-                input.setEnabled(true)
-                warningStatus = nil
-            }
-        }
     }
 
     private func evaluateCourse(previousPosition: CGPoint) {
@@ -272,19 +246,12 @@ final class GameScene: SKScene {
 
     private func finishRace() {
         guard !raceFinished else { return }
-        raceFinished = true
-        gameplayPaused = false
-        pauseOverlay.isHidden = true
-        input.setEnabled(false)
-        let finalTime = raceTime + penaltyTime
-        let rank = HighScoreStore.record(time: finalTime, for: level)
-        finishSummary = "FINISH \(HighScoreStore.formattedTime(finalTime))  #\(rank + 1)"
-        pendingResultsPresentation = true
+        raceStateMachine.enter(FinishedState.self)
     }
 
     private func presentResultsScene() {
-        guard pendingResultsPresentation else { return }
-        pendingResultsPresentation = false
+        guard resultsPresentationQueued else { return }
+        resultsPresentationQueued = false
         let scene = ResultsScene(
             size: size,
             level: level,
@@ -641,13 +608,12 @@ final class GameScene: SKScene {
     private func togglePause() {
         guard !raceFinished else { return }
 
-        gameplayPaused.toggle()
-        if !gameplayPaused {
-            pauseSettingsVisible = false
+        if gameplayPaused {
+            raceStateMachine.enter(pausedStateResumeType)
+        } else {
+            pausedStateResumeType = raceStateMachine.currentState.map { type(of: $0) } ?? CountdownState.self
+            raceStateMachine.enter(PausedState.self)
         }
-        pauseOverlay.isHidden = !gameplayPaused
-        updatePauseSettingsUI()
-        input.setEnabled(raceStarted && !gameplayPaused)
     }
 
     private func applySettingsToCurrentRace(resetManualFlip: Bool) {
@@ -804,5 +770,163 @@ final class GameScene: SKScene {
         }
         scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
+    }
+
+    private func configureRaceStateMachine() {
+        raceStateMachine = GKStateMachine(states: [
+            CountdownState(scene: self),
+            RacingState(scene: self),
+            PausedState(scene: self),
+            FinishedState(scene: self)
+        ])
+    }
+
+    private func enterCountdownState() {
+        countdown = 3
+        countdownElapsed = 0
+        warningStatus = nil
+        finishSummary = nil
+        resultsPresentationQueued = false
+        accumulator = 0
+        pauseSettingsVisible = false
+        pauseOverlay.isHidden = true
+        updatePauseSettingsUI()
+        input.setEnabled(false)
+    }
+
+    private func updateCountdownState(deltaTime seconds: TimeInterval) {
+        accumulator = 0
+        environmentTime += seconds
+        currentWind = level.windVector(at: environmentTime)
+        countdownElapsed += seconds
+        warningStatus = nil
+
+        if countdownElapsed >= 1.0 {
+            AudioManager.shared.playStartBeep()
+            countdownElapsed = 0
+            countdown -= 1
+            if countdown < 0 {
+                raceStateMachine.enter(RacingState.self)
+            }
+        }
+    }
+
+    private func enterRacingState() {
+        accumulator = 0
+        pauseSettingsVisible = false
+        pauseOverlay.isHidden = true
+        updatePauseSettingsUI()
+        input.setEnabled(true)
+        warningStatus = nil
+    }
+
+    private func updateRacingState(deltaTime seconds: TimeInterval) {
+        accumulator += seconds
+        environmentTime += seconds
+        currentWind = level.windVector(at: environmentTime)
+        input.update(currentTime: currentFrameTime)
+
+        while accumulator >= GameConstants.fixedDeltaTime {
+            let previousPosition = physicsModel.state.position
+            raceTime += TimeInterval(GameConstants.fixedDeltaTime)
+            physicsModel.setEnvironment(current: level.waterCurrent, wind: currentWind)
+            physicsModel.update(dt: GameConstants.fixedDeltaTime)
+            physicsModel.constrainHorizontalPosition(to: horizontalPlayLimit)
+            furthestCourseY = max(furthestCourseY, physicsModel.state.position.y)
+            evaluateCourse(previousPosition: previousPosition)
+            updatePenaltyStatus(dt: TimeInterval(GameConstants.fixedDeltaTime))
+            accumulator -= GameConstants.fixedDeltaTime
+        }
+    }
+
+    private func enterPausedState() {
+        accumulator = 0
+        pauseOverlay.isHidden = false
+        updatePauseSettingsUI()
+        input.setEnabled(false)
+    }
+
+    private func enterFinishedState() {
+        accumulator = 0
+        pauseSettingsVisible = false
+        pauseOverlay.isHidden = true
+        updatePauseSettingsUI()
+        input.setEnabled(false)
+        let finalTime = raceTime + penaltyTime
+        let rank = HighScoreStore.record(time: finalTime, for: level)
+        finishSummary = "FINISH \(HighScoreStore.formattedTime(finalTime))  #\(rank + 1)"
+        resultsPresentationQueued = true
+    }
+
+    private final class CountdownState: GKState {
+        unowned let scene: GameScene
+
+        init(scene: GameScene) {
+            self.scene = scene
+        }
+
+        override func didEnter(from previousState: GKState?) {
+            scene.enterCountdownState()
+        }
+
+        override func update(deltaTime seconds: TimeInterval) {
+            scene.updateCountdownState(deltaTime: seconds)
+        }
+
+        override func isValidNextState(_ stateClass: AnyClass) -> Bool {
+            stateClass == RacingState.self || stateClass == PausedState.self
+        }
+    }
+
+    private final class RacingState: GKState {
+        unowned let scene: GameScene
+
+        init(scene: GameScene) {
+            self.scene = scene
+        }
+
+        override func didEnter(from previousState: GKState?) {
+            scene.enterRacingState()
+        }
+
+        override func update(deltaTime seconds: TimeInterval) {
+            scene.updateRacingState(deltaTime: seconds)
+        }
+
+        override func isValidNextState(_ stateClass: AnyClass) -> Bool {
+            stateClass == PausedState.self || stateClass == FinishedState.self
+        }
+    }
+
+    private final class PausedState: GKState {
+        unowned let scene: GameScene
+
+        init(scene: GameScene) {
+            self.scene = scene
+        }
+
+        override func didEnter(from previousState: GKState?) {
+            scene.enterPausedState()
+        }
+
+        override func isValidNextState(_ stateClass: AnyClass) -> Bool {
+            stateClass == CountdownState.self || stateClass == RacingState.self
+        }
+    }
+
+    private final class FinishedState: GKState {
+        unowned let scene: GameScene
+
+        init(scene: GameScene) {
+            self.scene = scene
+        }
+
+        override func didEnter(from previousState: GKState?) {
+            scene.enterFinishedState()
+        }
+
+        override func isValidNextState(_ stateClass: AnyClass) -> Bool {
+            false
+        }
     }
 }
