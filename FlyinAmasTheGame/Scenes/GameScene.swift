@@ -24,7 +24,7 @@ final class GameScene: SKScene {
     private let settingsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let quitButton = SKShapeNode(rectOf: CGSize(width: 150, height: 40), cornerRadius: 10)
     private let quitLabel = SKLabelNode(fontNamed: "Menlo-Bold")
-    private let pauseSettingsPanel = SKShapeNode(rectOf: CGSize(width: 268, height: 258), cornerRadius: 14)
+    private let pauseSettingsPanel = SKShapeNode(rectOf: CGSize(width: 268, height: 330), cornerRadius: 14)
     private let pauseSettingsDoneButton = SKShapeNode(rectOf: CGSize(width: 126, height: 36), cornerRadius: 10)
     private let pauseSettingsDoneLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let orientationFixedButton = SKShapeNode(rectOf: CGSize(width: 74, height: 34), cornerRadius: 10)
@@ -356,6 +356,7 @@ final class GameScene: SKScene {
         pausePanel.fillColor = GamePalette.uiDark.withAlphaComponent(0.92)
         pausePanel.strokeColor = GamePalette.uiLight
         pausePanel.lineWidth = 4
+        pausePanel.position = CGPoint(x: 0, y: -10)
         pausePanel.zPosition = 1
 
         let pauseTitle = SKLabelNode(fontNamed: "Menlo-Bold")
@@ -458,6 +459,7 @@ final class GameScene: SKScene {
         pauseSettingsPanel.fillColor = GamePalette.uiDark.withAlphaComponent(0.96)
         pauseSettingsPanel.strokeColor = GamePalette.uiLight
         pauseSettingsPanel.lineWidth = 4
+        pauseSettingsPanel.position = CGPoint(x: 0, y: -6)
         pauseSettingsPanel.zPosition = 8
         pauseSettingsPanel.isHidden = true
 
@@ -478,9 +480,6 @@ final class GameScene: SKScene {
         configurePauseSettingsOption(orientationFixedButton, label: orientationFixedLabel, text: "FIXED", darkText: false)
         configurePauseSettingsOption(orientationAutoButton, label: orientationAutoLabel, text: "AUTO", darkText: false)
         configurePauseSettingsOption(orientationAdjustableButton, label: orientationAdjustableLabel, text: "ADJUST", darkText: false)
-        orientationFixedButton.position = CGPoint(x: -74, y: 14)
-        orientationAutoButton.position = CGPoint(x: 8, y: 14)
-        orientationAdjustableButton.position = CGPoint(x: 88, y: 14)
         orientationFixedButton.name = "pause_orientation_fixed"
         orientationAutoButton.name = "pause_orientation_auto"
         orientationAdjustableButton.name = "pause_orientation_adjustable"
@@ -497,8 +496,6 @@ final class GameScene: SKScene {
 
         configurePauseSettingsOption(inputGestureButton, label: inputGestureLabel, text: "GESTURES", darkText: false)
         configurePauseSettingsOption(inputButtonsButton, label: inputButtonsLabel, text: "BUTTONS", darkText: false)
-        inputGestureButton.position = CGPoint(x: -52, y: -68)
-        inputButtonsButton.position = CGPoint(x: 56, y: -68)
         inputGestureButton.name = "pause_input_gesture"
         inputButtonsButton.name = "pause_input_buttons"
         pauseSettingsPanel.addChild(inputGestureButton)
@@ -507,7 +504,7 @@ final class GameScene: SKScene {
         pauseSettingsDoneButton.fillColor = GamePalette.success.withAlphaComponent(0.92)
         pauseSettingsDoneButton.strokeColor = GamePalette.uiLight
         pauseSettingsDoneButton.lineWidth = 3
-        pauseSettingsDoneButton.position = CGPoint(x: 0, y: -106)
+        pauseSettingsDoneButton.position = CGPoint(x: 0, y: -114)
         pauseSettingsDoneButton.name = "pause_settings_done_button"
         pauseSettingsPanel.addChild(pauseSettingsDoneButton)
 
@@ -519,6 +516,7 @@ final class GameScene: SKScene {
         pauseSettingsDoneLabel.zPosition = 1
         pauseSettingsDoneButton.addChild(pauseSettingsDoneLabel)
 
+        layoutPauseSettingsButtons()
         updatePauseSettingsUI()
     }
 
@@ -533,6 +531,50 @@ final class GameScene: SKScene {
         label.position = CGPoint(x: 0, y: -4)
         label.zPosition = 1
         button.addChild(label)
+    }
+
+    private func layoutPauseSettingsButtons() {
+        let orientationGap: CGFloat = 8
+        let orientationWidth: CGFloat = 74
+        let orientationCenters = centeredRowPositions(count: 3, itemWidth: orientationWidth, gap: orientationGap)
+        let orientationSize = CGSize(width: orientationWidth, height: 34)
+        applyRoundedRect(to: orientationFixedButton, size: orientationSize, cornerRadius: 10)
+        applyRoundedRect(to: orientationAutoButton, size: orientationSize, cornerRadius: 10)
+        applyRoundedRect(to: orientationAdjustableButton, size: orientationSize, cornerRadius: 10)
+        orientationFixedButton.position = CGPoint(x: orientationCenters[0], y: 14)
+        orientationAutoButton.position = CGPoint(x: orientationCenters[1], y: 14)
+        orientationAdjustableButton.position = CGPoint(x: orientationCenters[2], y: 14)
+
+        let inputGap: CGFloat = 12
+        let inputWidth: CGFloat = 104
+        let inputCenters = centeredRowPositions(count: 2, itemWidth: inputWidth, gap: inputGap)
+        let inputSize = CGSize(width: inputWidth, height: 34)
+        applyRoundedRect(to: inputGestureButton, size: inputSize, cornerRadius: 10)
+        applyRoundedRect(to: inputButtonsButton, size: inputSize, cornerRadius: 10)
+        inputGestureButton.position = CGPoint(x: inputCenters[0], y: -68)
+        inputButtonsButton.position = CGPoint(x: inputCenters[1], y: -68)
+    }
+
+    private func centeredRowPositions(count: Int, itemWidth: CGFloat, gap: CGFloat) -> [CGFloat] {
+        let totalWidth = itemWidth * CGFloat(count) + gap * CGFloat(max(0, count - 1))
+        let startX = -totalWidth * 0.5 + itemWidth * 0.5
+        return (0..<count).map { index in
+            startX + CGFloat(index) * (itemWidth + gap)
+        }
+    }
+
+    private func applyRoundedRect(to node: SKShapeNode, size: CGSize, cornerRadius: CGFloat) {
+        node.path = CGPath(
+            roundedRect: CGRect(
+                x: -size.width * 0.5,
+                y: -size.height * 0.5,
+                width: size.width,
+                height: size.height
+            ),
+            cornerWidth: cornerRadius,
+            cornerHeight: cornerRadius,
+            transform: nil
+        )
     }
 
     private func updatePauseSettingsUI() {

@@ -1,6 +1,38 @@
 import SpriteKit
 
 final class HUD: SKNode {
+    private struct LayoutGrid {
+        struct Row {
+            let widths: [CGFloat]
+            let gap: CGFloat
+            let centerY: CGFloat
+
+            var totalWidth: CGFloat {
+                widths.reduce(0, +) + gap * CGFloat(max(0, widths.count - 1))
+            }
+
+            func center(at index: Int) -> CGPoint {
+                let startX = -totalWidth * 0.5
+                let leadingWidth = widths.prefix(index).reduce(0, +)
+                let leadingGap = gap * CGFloat(index)
+                return CGPoint(
+                    x: startX + leadingWidth + leadingGap + widths[index] * 0.5,
+                    y: centerY
+                )
+            }
+        }
+
+        let topRow: Row
+        let bottomRow: Row
+        let topSideSize: CGSize
+        let timerSize: CGSize
+        let bottomPanelSize: CGSize
+        let staminaTrackSize: CGSize
+        let timerCenterY: CGFloat
+        let levelY: CGFloat
+        let statusY: CGFloat
+    }
+
     private let speedBar = SKSpriteNode(color: GamePalette.success, size: CGSize(width: 4, height: 14))
     private let speedFrame = SKShapeNode(rectOf: CGSize(width: 144, height: 44), cornerRadius: 8)
     private let currentFrame = SKShapeNode(rectOf: CGSize(width: 90, height: 42), cornerRadius: 8)
@@ -20,6 +52,8 @@ final class HUD: SKNode {
     private let penaltyLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let levelLabel = SKLabelNode(fontNamed: "Menlo-Bold")
     private let statusLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private var speedBarMaxWidth: CGFloat = 116
+    private var staminaBarMaxWidth: CGFloat = 96
 
     override init() {
         super.init()
@@ -44,8 +78,8 @@ final class HUD: SKNode {
 
         speedTitleLabel.fontSize = 13
         speedTitleLabel.fontColor = GamePalette.warning
-        speedTitleLabel.horizontalAlignmentMode = .left
-        speedTitleLabel.position = CGPoint(x: -180, y: 24)
+        speedTitleLabel.horizontalAlignmentMode = .center
+        speedTitleLabel.position = CGPoint(x: -116, y: 24)
         speedTitleLabel.text = "SPEED"
         addChild(speedTitleLabel)
 
@@ -95,41 +129,48 @@ final class HUD: SKNode {
     }
 
     func layout(in size: CGSize) {
-        position = CGPoint(x: 0, y: size.height * 0.5 - 104)
+        position = .zero
+        let grid = makeLayoutGrid(for: size)
+        let currentCenter = grid.topRow.center(at: 0)
+        let timerCenter = CGPoint(x: grid.topRow.center(at: 1).x, y: grid.timerCenterY)
+        let windCenter = grid.topRow.center(at: 2)
+        let speedCenter = grid.bottomRow.center(at: 0)
+        let staminaCenter = grid.bottomRow.center(at: 1)
 
-        let sideInset: CGFloat = 18
-        let topPanelHalfWidth: CGFloat = 45
-        let bottomPanelHalfWidth: CGFloat = 72
-        let topPanelCenterY: CGFloat = 18
-        let topLeftCenterX = -size.width * 0.5 + sideInset + topPanelHalfWidth
-        let topRightCenterX = size.width * 0.5 - sideInset - topPanelHalfWidth
-        let bottomPanelCenterY = -size.height + 182
-        let leftPanelCenterX = -size.width * 0.5 + sideInset + bottomPanelHalfWidth
-        let rightPanelCenterX = size.width * 0.5 - sideInset - bottomPanelHalfWidth
-        let centerX: CGFloat = 0
+        applyRoundedRect(currentFrame, size: grid.topSideSize)
+        applyRoundedRect(windFrame, size: grid.topSideSize)
+        applyRoundedRect(timerFrame, size: grid.timerSize)
+        applyRoundedRect(speedFrame, size: grid.bottomPanelSize)
+        applyRoundedRect(staminaFrame, size: grid.bottomPanelSize)
+        applyRoundedRect(staminaBarBackground, size: grid.staminaTrackSize, lineWidth: 2)
 
-        currentFrame.position = CGPoint(x: topLeftCenterX, y: topPanelCenterY)
-        currentTitleLabel.position = CGPoint(x: topLeftCenterX - 37, y: topPanelCenterY + 10)
-        currentArrow.position = CGPoint(x: topLeftCenterX, y: topPanelCenterY - 5)
+        speedBarMaxWidth = grid.bottomPanelSize.width - 24
+        staminaBarMaxWidth = grid.staminaTrackSize.width - 2
 
-        windFrame.position = CGPoint(x: topRightCenterX, y: topPanelCenterY)
-        windTitleLabel.position = CGPoint(x: topRightCenterX - 37, y: topPanelCenterY + 10)
-        windArrow.position = CGPoint(x: topRightCenterX, y: topPanelCenterY - 5)
+        currentFrame.position = currentCenter
+        currentTitleLabel.position = CGPoint(x: currentCenter.x, y: currentCenter.y + 11)
+        currentArrow.position = CGPoint(x: currentCenter.x, y: currentCenter.y - 6)
 
-        timerFrame.position = CGPoint(x: centerX, y: topPanelCenterY - 1)
-        timerTitleLabel.position = CGPoint(x: centerX, y: topPanelCenterY + 13)
-        timerLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 7)
-        penaltyLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 23)
-        levelLabel.position = CGPoint(x: centerX, y: topPanelCenterY - 52)
+        windFrame.position = windCenter
+        windTitleLabel.position = CGPoint(x: windCenter.x, y: windCenter.y + 11)
+        windArrow.position = CGPoint(x: windCenter.x, y: windCenter.y - 6)
 
-        speedFrame.position = CGPoint(x: leftPanelCenterX, y: bottomPanelCenterY)
-        speedTitleLabel.position = CGPoint(x: leftPanelCenterX - 64, y: bottomPanelCenterY + 6)
-        speedBar.position = CGPoint(x: leftPanelCenterX - 64, y: bottomPanelCenterY - 10)
+        timerFrame.position = timerCenter
+        timerTitleLabel.position = CGPoint(x: timerCenter.x, y: timerCenter.y + 14)
+        timerLabel.position = CGPoint(x: timerCenter.x, y: timerCenter.y - 6)
+        penaltyLabel.position = CGPoint(x: timerCenter.x, y: timerCenter.y - 22)
+        levelLabel.position = CGPoint(x: timerCenter.x, y: grid.levelY)
 
-        staminaFrame.position = CGPoint(x: rightPanelCenterX, y: bottomPanelCenterY)
-        staminaTitleLabel.position = CGPoint(x: rightPanelCenterX - 64, y: bottomPanelCenterY + 6)
-        staminaBarBackground.position = CGPoint(x: rightPanelCenterX, y: bottomPanelCenterY - 10)
-        staminaBar.position = CGPoint(x: rightPanelCenterX - 48, y: bottomPanelCenterY - 10)
+        speedFrame.position = speedCenter
+        speedTitleLabel.position = CGPoint(x: speedCenter.x, y: speedCenter.y + 8)
+        speedBar.position = CGPoint(x: speedCenter.x - speedBarMaxWidth * 0.5, y: speedCenter.y - 9)
+
+        staminaFrame.position = staminaCenter
+        staminaTitleLabel.position = CGPoint(x: staminaCenter.x, y: staminaCenter.y + 8)
+        staminaBarBackground.position = CGPoint(x: staminaCenter.x, y: staminaCenter.y - 9)
+        staminaBar.position = CGPoint(x: staminaCenter.x - staminaBarMaxWidth * 0.5, y: staminaCenter.y - 9)
+
+        statusLabel.position = CGPoint(x: 0, y: grid.statusY)
     }
 
     func update(
@@ -144,7 +185,7 @@ final class HUD: SKNode {
         wind: CGVector,
         status: String?
     ) {
-        speedBar.size.width = max(4, min(116, speed / GameConstants.maximumSpeed * 116))
+        speedBar.size.width = max(4, min(speedBarMaxWidth, speed / GameConstants.maximumSpeed * speedBarMaxWidth))
 
         timerLabel.text = Self.formatTime(elapsed)
         penaltyLabel.text = penalties > 0 ? "Penalty +\(String(format: "%.1f", penalties))s" : "Penalty +0.0s"
@@ -164,9 +205,9 @@ final class HUD: SKNode {
     }
 
     private func setupEnvironmentLabel(_ label: SKLabelNode, text: String, position: CGPoint) {
-        label.fontSize = 12
+        label.fontSize = 11
         label.fontColor = GamePalette.warning
-        label.horizontalAlignmentMode = .left
+        label.horizontalAlignmentMode = .center
         label.verticalAlignmentMode = .center
         label.position = position
         label.text = text
@@ -198,8 +239,58 @@ final class HUD: SKNode {
 
     private func updateStaminaBar(_ stamina: CGFloat) {
         let clamped = min(max(stamina, 0), 1)
-        staminaBar.size.width = max(4, 96 * clamped)
+        staminaBar.size.width = max(4, staminaBarMaxWidth * clamped)
         staminaBar.color = Self.staminaColor(for: clamped)
+    }
+
+    private func makeLayoutGrid(for size: CGSize) -> LayoutGrid {
+        let outerInset: CGFloat = 18
+        let topGap: CGFloat = 12
+        let topAvailableWidth = size.width - outerInset * 2
+        let minimumSideWidth: CGFloat = 70
+        let preferredTimerWidth = min(156, max(116, floor(topAvailableWidth * 0.40)))
+        let maxTimerWidth = max(104, topAvailableWidth - minimumSideWidth * 2 - topGap * 2)
+        let timerWidth = floor(min(preferredTimerWidth, maxTimerWidth))
+        let topSideWidth = floor((topAvailableWidth - timerWidth - topGap * 2) * 0.5)
+        let topSideSize = CGSize(width: topSideWidth, height: 42)
+        let timerSize = CGSize(width: timerWidth, height: 62)
+
+        let bottomGap: CGFloat = 24
+        let bottomAvailableWidth = size.width - outerInset * 2
+        let bottomPanelWidth = min(168, floor((bottomAvailableWidth - bottomGap) * 0.5))
+        let bottomPanelSize = CGSize(width: bottomPanelWidth, height: 44)
+        let staminaTrackSize = CGSize(width: bottomPanelWidth - 28, height: 12)
+        let topRowHeight = max(topSideSize.height, timerSize.height)
+        let topRowY = size.height * 0.5 - topRowHeight * 0.5 - 22
+        let timerCenterY = topRowY - (timerSize.height - topSideSize.height) * 0.5 - 6
+        let bottomRowY = -size.height * 0.5 + bottomPanelSize.height * 0.5 + 68
+
+        return LayoutGrid(
+            topRow: LayoutGrid.Row(widths: [topSideWidth, timerWidth, topSideWidth], gap: topGap, centerY: topRowY),
+            bottomRow: LayoutGrid.Row(widths: [bottomPanelWidth, bottomPanelWidth], gap: bottomGap, centerY: bottomRowY),
+            topSideSize: topSideSize,
+            timerSize: timerSize,
+            bottomPanelSize: bottomPanelSize,
+            staminaTrackSize: staminaTrackSize,
+            timerCenterY: timerCenterY,
+            levelY: timerCenterY - timerSize.height * 0.5 - 16,
+            statusY: bottomRowY + bottomPanelSize.height * 0.5 + 38
+        )
+    }
+
+    private func applyRoundedRect(_ node: SKShapeNode, size: CGSize, lineWidth: CGFloat = 3) {
+        node.path = CGPath(
+            roundedRect: CGRect(
+                x: -size.width * 0.5,
+                y: -size.height * 0.5,
+                width: size.width,
+                height: size.height
+            ),
+            cornerWidth: 8,
+            cornerHeight: 8,
+            transform: nil
+        )
+        node.lineWidth = lineWidth
     }
 
     private func updateArrow(_ arrow: SKShapeNode, with vector: CGVector) {
