@@ -135,7 +135,7 @@ final class SettingsScene: SKScene {
 
         if tappedNames.contains("back_button") {
             let scene = MenuScene(size: size)
-            scene.scaleMode = .aspectFill
+            scene.scaleMode = .resizeFill
             view?.presentScene(scene, transition: .fade(withDuration: 0.35))
             return
         }

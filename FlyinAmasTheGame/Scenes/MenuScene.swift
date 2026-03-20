@@ -7,6 +7,15 @@ final class MenuScene: SKScene {
     private let settingsButton = SKShapeNode(rectOf: CGSize(width: 170, height: 42), cornerRadius: 10)
 
     override func didMove(to view: SKView) {
+        rebuild()
+    }
+
+    override func didChangeSize(_ oldSize: CGSize) {
+        guard oldSize != size else { return }
+        rebuild()
+    }
+
+    private func rebuild() {
         backgroundColor = GamePalette.oceanA
         removeAllChildren()
 
@@ -73,11 +82,12 @@ final class MenuScene: SKScene {
             return
         }
 
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 
     private func configureButton(_ button: SKShapeNode, title: String, fillColor: SKColor) {
+        button.removeAllChildren()
         button.fillColor = fillColor.withAlphaComponent(0.92)
         button.strokeColor = GamePalette.uiLight
         button.lineWidth = 3

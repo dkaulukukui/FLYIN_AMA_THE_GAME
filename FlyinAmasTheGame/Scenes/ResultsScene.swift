@@ -18,6 +18,18 @@ final class ResultsScene: SKScene {
     required init?(coder aDecoder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     override func didMove(to view: SKView) {
+        rebuild()
+    }
+
+    override func didChangeSize(_ oldSize: CGSize) {
+        guard oldSize != size else { return }
+        rebuild()
+    }
+
+    private func rebuild() {
+        backgroundColor = GamePalette.oceanA
+        removeAllChildren()
+
         backgroundColor = GamePalette.oceanA
 
         let title = SKLabelNode(fontNamed: "Menlo-Bold")
@@ -87,7 +99,7 @@ final class ResultsScene: SKScene {
         } else {
             scene = MenuScene(size: size)
         }
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 

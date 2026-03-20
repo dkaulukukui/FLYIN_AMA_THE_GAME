@@ -8,6 +8,7 @@ final class GameViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
+        AudioManager.shared.prepareAudioSession()
 
         skView.frame = view.bounds
         skView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -34,11 +35,21 @@ final class GameViewController: UIViewController {
 
         hasPresentedInitialScene = true
         let scene = MenuScene(size: skView.bounds.size)
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         skView.presentScene(scene)
     }
 
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: { [weak self] _ in
+            guard let self else { return }
+            self.skView.scene?.size = size
+        })
+    }
+
     override var prefersStatusBarHidden: Bool { true }
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
-    override var shouldAutorotate: Bool { false }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        UIDevice.current.userInterfaceIdiom == .pad ? .all : .allButUpsideDown
+    }
+    override var shouldAutorotate: Bool { true }
 }

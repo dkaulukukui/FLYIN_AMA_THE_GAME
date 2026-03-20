@@ -122,6 +122,16 @@ final class GameScene: SKScene {
         updateHUD()
     }
 
+    override func didChangeSize(_ oldSize: CGSize) {
+        guard oldSize != size, ocean != nil else { return }
+        overlayDimmer.size = CGSize(width: size.width, height: size.height)
+        hud.layout(in: size)
+        input.layout(in: size)
+        ocean.resize(to: size)
+        setupManualFlipButton()
+        syncScene(currentTime: lastUpdateTime)
+    }
+
     override func update(_ currentTime: TimeInterval) {
         let dt = lastUpdateTime == 0 ? 1.0 / 60.0 : min(1.0 / 30.0, currentTime - lastUpdateTime)
         lastUpdateTime = currentTime
@@ -282,13 +292,13 @@ final class GameScene: SKScene {
             rawTime: raceTime,
             penaltyTime: penaltyTime
         )
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 
     private func resetRace() {
         let scene = GameScene(size: size, level: level)
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 
@@ -752,7 +762,7 @@ final class GameScene: SKScene {
 
         if gameplayPaused && tappedNodes.contains(where: { $0.name == "quit_button" || $0.parent?.name == "quit_button" }) {
             let scene = MenuScene(size: size)
-            scene.scaleMode = .aspectFill
+            scene.scaleMode = .resizeFill
             view?.presentScene(scene, transition: .fade(withDuration: 0.35))
             return
         }
@@ -792,7 +802,7 @@ final class GameScene: SKScene {
         } else {
             scene = MenuScene(size: size)
         }
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 }

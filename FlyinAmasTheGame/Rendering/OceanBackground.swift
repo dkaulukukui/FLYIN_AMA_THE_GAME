@@ -8,26 +8,14 @@ final class OceanBackground: SKNode {
     }
 
     private let tileSize = CGSize(width: 192, height: 192)
-    private let sceneSize: CGSize
+    private var sceneSize: CGSize
     private var tiles: [TileSlot] = []
     private var animationClock: CGFloat = 0
 
     init(sceneSize: CGSize) {
         self.sceneSize = sceneSize
         super.init()
-        let cols = Int(ceil(sceneSize.width / tileSize.width)) + 3
-        let rows = Int(ceil(sceneSize.height / tileSize.height)) + 5
-
-        for r in 0..<rows {
-            for c in 0..<cols {
-                let tile = SKSpriteNode(texture: Self.makeTileTexture(frame: 0))
-                tile.size = tileSize
-                tile.anchorPoint = CGPoint(x: 0, y: 0)
-                tile.zPosition = -100
-                addChild(tile)
-                tiles.append(TileSlot(node: tile, column: c, row: r))
-            }
-        }
+        rebuildTiles()
 
         isUserInteractionEnabled = false
         update(cameraPosition: .zero, dt: 0)
@@ -35,6 +23,12 @@ final class OceanBackground: SKNode {
 
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    func resize(to sceneSize: CGSize) {
+        guard self.sceneSize != sceneSize else { return }
+        self.sceneSize = sceneSize
+        rebuildTiles()
     }
 
     func update(cameraPosition: CGPoint, dt: CGFloat) {
@@ -50,6 +44,25 @@ final class OceanBackground: SKNode {
             let worldX = originX + CGFloat(tile.column) * tileSize.width
             let worldY = originY + CGFloat(tile.row) * tileSize.height
             tile.node.position = CGPoint(x: worldX, y: worldY)
+        }
+    }
+
+    private func rebuildTiles() {
+        tiles.forEach { $0.node.removeFromParent() }
+        tiles.removeAll()
+
+        let cols = Int(ceil(sceneSize.width / tileSize.width)) + 3
+        let rows = Int(ceil(sceneSize.height / tileSize.height)) + 5
+
+        for r in 0..<rows {
+            for c in 0..<cols {
+                let tile = SKSpriteNode(texture: Self.makeTileTexture(frame: 0))
+                tile.size = tileSize
+                tile.anchorPoint = CGPoint(x: 0, y: 0)
+                tile.zPosition = -100
+                addChild(tile)
+                tiles.append(TileSlot(node: tile, column: c, row: r))
+            }
         }
     }
 

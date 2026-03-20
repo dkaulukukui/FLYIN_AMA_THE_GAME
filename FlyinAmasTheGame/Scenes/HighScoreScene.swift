@@ -4,8 +4,18 @@ final class HighScoreScene: SKScene {
     private let backButton = SKShapeNode(rectOf: CGSize(width: 132, height: 40), cornerRadius: 10)
 
     override func didMove(to view: SKView) {
+        rebuild()
+    }
+
+    override func didChangeSize(_ oldSize: CGSize) {
+        guard oldSize != size else { return }
+        rebuild()
+    }
+
+    private func rebuild() {
         backgroundColor = GamePalette.deepOcean
         removeAllChildren()
+        backButton.removeAllChildren()
 
         let panelSize = CGSize(width: min(size.width - 30, 360), height: min(size.height * 0.62, 500))
         let rowSpacing = min(32, max(24, (panelSize.height - 72) / CGFloat(LevelCatalog.allLevels.count)))
@@ -88,7 +98,7 @@ final class HighScoreScene: SKScene {
         guard tappedNodes.contains(where: { $0.name == "back_button" || $0.parent?.name == "back_button" }) else { return }
 
         let scene = MenuScene(size: size)
-        scene.scaleMode = .aspectFill
+        scene.scaleMode = .resizeFill
         view?.presentScene(scene, transition: .fade(withDuration: 0.35))
     }
 }
